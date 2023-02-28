@@ -8,9 +8,8 @@ Swift is a full-stack web application inspired by Asana, Streaks, Evernote, and 
 3. Tasks: Full CRUD
 4. Subtasks: Full CRUD
 5. Comments: Full CRUD
-6. Notifications: Full CRUD
-7. Project Templates: Get started quickly using a template
-8. Reports: Track your current progress on your project
+6. Searchbar
+
 
 
 ### Background:
