@@ -1,0 +1,62 @@
+.sidebar {
+	padding-left: 2px;
+	min-width: 20vw;
+	width: calc(30% - 17px);
+	max-width: 200px;
+	min-height: 100%;
+	height: max-content;
+	font-size: 0.6rem;
+	padding-right: 5px;
+	margin-right: 15px;
+	margin-bottom: 30px;
+	/* background-color: rgba(33, 0, 59, 0.14); */
+}
+
+.side-top {
+	margin-bottom: 5px;
+}
+
+.work-sidebar {
+	margin-top: 5px;
+	font-size: 8px;
+}
+
+.wk-len {
+	font-size: 8px;
+}
+
+.spacebetween {
+	justify-content: space-between;
+}
+
+.workspaces-side {
+	border: 1px rgba(18, 5, 38, 0.2) solid;
+	padding: 0 5px 8px 8px;
+	margin-top: 15px;
+	border-radius: 10px;
+	background-color: rgba(21, 13, 57, 0.3);
+	width: 90%;
+	max-width: 200px;
+}
+
+.side-work-title {
+	border-bottom: 1px solid rgba(86, 36, 113, 0.2);
+}
+
+.create-wk {
+	font-size: 0.7rem;
+	width: calc(100% - 10px);
+	text-align: center;
+	margin-top: 10px;
+	margin-left: 5px;
+	margin-right: 5px;
+	padding: 3px 0px;
+	border-radius: 5px;
+	margin-bottom: 5px;
+	margin-top: 15px;
+}
+
+.icon {
+	height: 18px;
+	width: 18px;
+}

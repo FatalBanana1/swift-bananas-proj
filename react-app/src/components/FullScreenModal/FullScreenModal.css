@@ -1,0 +1,59 @@
+.modal-container {
+	position: fixed;
+	top: 52px;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background-color: rgba(0, 0, 0, 0.5);
+	overflow: hidden;
+	z-index: 50px;
+}
+
+.modal-content {
+	width: 100%;
+	height: 100%;
+	/* max-width: 600px; */
+	padding: 20px;
+	background-color: #29334c;
+	border-radius: 10px;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+	text-align: center;
+}
+
+.modal-content button {
+	margin-top: 20px;
+}
+
+/* create workspace */
+
+.wk-modal {
+	position: fixed;
+	top: 52px;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background-color: rgba(0, 0, 0, 0.5);
+	overflow: hidden;
+	z-index: 50px;
+}
+
+.wk-content {
+	width: 100%;
+	height: 100%;
+	/* max-width: 600px; */
+	padding: 20px;
+	background-color: #29334c;
+	border-radius: 10px;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+	text-align: center;
+}
+
+.wk-content button {
+	margin-top: 20px;
+}

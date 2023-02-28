@@ -1,0 +1,445 @@
+/* site wide styles */
+
+@import url("https://fonts.googleapis.com/css2?family=Lobster&family=Oxygen:wght@300;400;700&family=Pacifico&family=Poppins:ital,wght@0,400;0,800;1,400&display=swap");
+
+/*
+font-family: 'Lobster', cursive;
+font-family: 'Oxygen', sans-serif;
+font-family: 'Pacifico', cursive;
+font-family: 'Poppins', sans-serif;
+
+---text:
+-green:
+color: #81c074;
+-green2
+color: #abbb68;
+-lipurple1
+color: #a797e2;
+-lipurple2
+color: #8493C8;
+-gray
+color: #8d8c7b;
+-dkblue
+color: #111f53;
+-pink
+color: #da3c63;
+-dkpeach
+color: #a05559;
+-lipeach
+color: #a2616e;
+-dark
+color: #464e6a;
+-dkmaroon
+color: #671428;
+-----
+eebed6
+*/
+
+/* ---------general styles---------- */
+
+* {
+	font-family: "Oxygen", sans-serif;
+	text-decoration: none;
+	/* color: rgb(132, 147, 200); */
+	color: white;
+}
+
+button {
+	text-decoration: none;
+	/* background-color: #0c1b2d; */
+	border: 0;
+}
+
+button:hover {
+	cursor: pointer;
+}
+
+a,
+.link,
+.link2 {
+	text-decoration: none;
+	cursor: pointer;
+	color: rgb(148, 161, 210);
+	color: white;
+}
+
+a:hover,
+.link:hover {
+	/* color: #dc7c94; */
+	color: #61feda;
+}
+
+.link2:hover {
+	/* color: #abbb68; */
+	color: #a5e898;
+}
+
+input,
+textarea {
+	border: solid 0.5px rgba(128, 128, 128, 0.4);
+	border-radius: 5px;
+	text-decoration: none;
+	/* background-color: #2a3143;
+	color: #abbb68; */
+}
+
+input:focus {
+	outline: none;
+}
+
+.w100 {
+	width: calc(100% - 17px);
+}
+
+.wmax {
+	width: auto;
+}
+
+.rem05 {
+	font-size: 0.6rem;
+}
+.rem06 {
+	font-size: 0.7rem;
+}
+.rem08 {
+	font-size: 0.9rem;
+}
+.rem09 {
+	font-size: 1rem;
+}
+.rem12 {
+	font-size: 1.1rem;
+}
+.rem15 {
+	font-size: 1.2rem;
+}
+
+.mtop5 {
+	margin-top: 5px;
+}
+.mtop15 {
+	margin-top: 15px;
+}
+.mtop10 {
+	margin-top: 10px;
+}
+.ptop5 {
+	padding-top: 5px;
+}
+.ptop10 {
+	padding-top: 10px;
+}
+.rowreverse {
+	display: flex;
+	flex-direction: row-reverse;
+}
+
+.mbottom {
+	margin-bottom: 50px;
+}
+.mbottom5 {
+	margin-bottom: 5px;
+}
+.mbottom15 {
+	margin-bottom: 15px;
+}
+
+.mleft5 {
+	margin-left: 5px;
+}
+.mleft15 {
+	margin-left: 15px;
+}
+.mright5 {
+	margin-right: 5px;
+}
+
+.textcenter {
+	text-align: center;
+}
+.underline {
+	text-decoration: 1px underline;
+	text-underline-offset: 1px;
+}
+
+.winherit {
+	width: inherit;
+}
+
+.paddinglr5 {
+	padding: 0 5px;
+}
+
+.pbottom5 {
+	padding-bottom: 5px;
+}
+.pbottom10 {
+	padding-bottom: 10px;
+}
+
+.hidden {
+	display: none;
+}
+
+/* ---------Webkit-------------- */
+
+::-webkit-scrollbar {
+	width: 9px;
+}
+
+::-webkit-scrollbar-track {
+	background-color: #29334cb5;
+}
+
+::-webkit-scrollbar-thumb {
+	background-color: #b33151;
+	border-radius: 20px;
+}
+
+/* ---------Color-------------- */
+
+.gray {
+	color: #8d8c7b;
+}
+
+.pink {
+	color: #da3c63;
+}
+
+.lipurple1 {
+	color: #62719b;
+}
+
+.lipurple2 {
+	color: #8493c8;
+}
+.lipurple3 {
+	color: #bfb1f1;
+}
+
+.green {
+	color: #a5e898;
+}
+
+.green2 {
+	color: #abbb68;
+}
+.blue1 {
+	color: #547496;
+}
+.dkblue2 {
+	color: #29334c;
+}
+.dkblue1 {
+	color: #111f53;
+}
+.dark {
+	color: #464e6a;
+}
+.lipeach {
+	color: #ff7893;
+}
+.dkpeach {
+	color: #671428;
+}
+.dkgreen1 {
+	color: #3c5311;
+}
+.orange {
+	color: #c56147;
+}
+
+.dkmaroon {
+	color: #39101a87;
+}
+
+.white {
+	color: white;
+}
+
+.black {
+	color: black;
+}
+
+/* ----------BK------------- */
+
+.bk-white {
+	background-color: white;
+}
+
+.bk-black {
+	/* background-color: rgb(24, 28, 36); */
+	background-color: rgb(12 14 18);
+	/* border: 3px solid #4c5987; */
+	border: 3px solid #928bdb4c;
+	/* box-shadow: 0 0 10px 4px #0c1623ad; */
+	border-radius: 15px;
+	padding: 6px;
+}
+
+.button {
+	border: 2px solid #5f8ce7;
+	/* box-shadow: 0 0 5px 2px #2629358e; */
+	color: white;
+	background-color: #34363ee8;
+	padding: 5px 0;
+}
+.button:hover {
+	background-color: rgba(29, 33, 42, 0.804);
+	border: 2px solid #78e0c8;
+}
+
+.bordergreen {
+	border: 3px solid #a5e89892;
+}
+.public:hover {
+	border: 1.5px inset #eb78ffdf;
+	position: relative;
+	/* box-shadow: 0 0 15px 5px #2629355e; */
+	background-color: #262935d6;
+	cursor: pointer;
+}
+
+.thinbordergreen {
+	border: 2px solid #eb78ff5a;
+	/* box-shadow: 0 0 10px 4px #1c1e27; */
+	background-color: #181717df;
+}
+.thinbordergreen:hover {
+	border: 2px solid #a5e898be;
+	/* margin: 0px 5px; */
+	/* box-shadow: 0 0 15px 5px #262935bb; */
+	background-color: #262935d6;
+	cursor: pointer;
+}
+
+.borderbottomgreen {
+	border-bottom: 2px solid #a5e8989a;
+}
+
+.borderbottompurple {
+	border-bottom: 1.5px solid #8493c8a8;
+}
+
+.bkgray {
+	background-color: #8d8c7b;
+}
+
+.bkpink {
+	background-color: #da3c63;
+}
+
+.bklipurple1 {
+	background-color: #62719b;
+}
+
+.bklipurple2 {
+	background-color: #8493c8;
+}
+
+.bkgreen {
+	background-color: #81c074;
+}
+
+.bkgreen2 {
+	background-color: #abbb68;
+}
+.bkblue1 {
+	background-color: #547496;
+}
+.bkdkblue2 {
+	background-color: #29334c;
+}
+.bkdkblue1 {
+	background-color: #111f53;
+}
+.bkdark {
+	background-color: #464e6a;
+}
+.bklipeach {
+	background-color: #a2616e;
+}
+.bkdkpeach {
+	background-color: #671428;
+}
+.bkdkgreen1 {
+	background-color: #3c5311;
+}
+.bkorange {
+	background-color: #c56147;
+}
+
+/* ----------------------- */
+
+.pointer {
+	cursor: pointer;
+}
+
+.nopointer {
+	cursor: not-allowed;
+}
+
+.swift-title {
+	font-family: "Lobster", cursive;
+	font-size: 25px;
+	color: #da3c63;
+}
+
+.row {
+	display: flex;
+	flex-direction: row;
+}
+
+.col {
+	display: flex;
+	flex-direction: column;
+}
+
+.justifycenter {
+	justify-content: center;
+}
+
+.aligncenter {
+	align-items: center;
+}
+
+.sp-bet {
+	justify-content: space-between;
+}
+.spacearound {
+	justify-content: space-around;
+}
+
+body {
+	margin: 0px;
+	/* background-color: #29334c; */
+	/* background-color: #1a2042; */
+	/* background-color: #21232e; */
+	background-color: #242635;
+	background-color: #121213;
+}
+
+/* ---------------------------------- */
+
+.avatar {
+	height: 20px;
+	width: 20px;
+}
+
+.anterior {
+	z-index: 10;
+}
+
+.posterior {
+	z-index: -10;
+}
+
+.collapse {
+	background-color: #0c1b2d;
+	border-radius: 4px;
+	padding: 16px;
+	margin-bottom: 16px;
+	transition: max-height 0.2s ease-out;
+	overflow: hidden;
+	max-height: 0;
+}

@@ -1,0 +1,161 @@
+.subtasks {
+	margin-bottom: 35px;
+}
+
+.subtask {
+	margin-bottom: 5px;
+}
+
+.project-header {
+	margin: 15px 0px;
+	padding: 10px;
+	border: 2px solid #baa9f54d;
+	border-radius: 10px;
+}
+
+.project-w {
+	width: 80%;
+}
+
+.project-deets {
+	width: inherit;
+	max-width: 95%;
+	font-size: 1rem;
+}
+
+.box-project {
+	border: 3px solid #9c5c7f49;
+	background-color: rgba(97, 86, 194, 0.4);
+	box-shadow: 0 0 15px 1px #0e03065a;
+	padding: 10px;
+	border-radius: 15px;
+}
+
+.project-create {
+	border: 3px inset #da3c633c;
+	padding: 6px 2px;
+	width: calc(100% - 20px);
+}
+
+.project-create:hover {
+	background-color: rgba(58, 41, 134, 0.3);
+	cursor: pointer;
+	color: #ce758be5;
+}
+
+.project-t {
+	margin-bottom: 5px;
+	justify-content: space-between;
+	padding: 0px 15px 5px 15px;
+}
+
+.project-bottom {
+	width: 100%;
+	margin-bottom: 30px;
+	border-bottom: 2px solid #8493c8a8;
+}
+
+.project-task-width {
+	width: calc(100% - 30px);
+	padding: 0px 15px;
+	padding-bottom: 10px;
+	border-bottom: 1.5px solid #8493c8a8;
+	margin-top: 8px;
+}
+
+.underline-white {
+	border-bottom: 1.5px solid #8493c8a8;
+}
+
+#underline-list {
+	border-bottom: 3px solid #8493c8a8;
+}
+
+.title {
+	width: 50%;
+}
+
+.status {
+	width: 10%;
+	text-align: center;
+}
+
+.assignee {
+	width: 10%;
+	text-align: center;
+}
+
+.priority {
+	width: 10%;
+	text-align: center;
+}
+
+.due {
+	width: 10%;
+	text-align: center;
+}
+
+.access {
+	width: 10%;
+	text-align: center;
+}
+
+.subtasks-ct {
+	padding-left: 0px;
+	width: 100%;
+}
+
+.dotassignee {
+	display: block;
+	border: 2px dashed rgb(210, 210, 210);
+	height: 18px;
+	width: 18px;
+	padding: 2px;
+	color: transparent;
+	border-radius: 50%;
+}
+
+.dotassignee:hover {
+	background-color: rgba(128, 128, 128, 0.168);
+	color: transparent;
+	/* border: 2px solid goldenrod; */
+	border: 2px solid #a5e898;
+}
+
+/* conf */
+
+.confetti {
+	position: absolute;
+	top: -10px;
+	border-radius: 50%;
+	background-color: #f9c40c;
+	width: 90%;
+	animation: confetti 2s ease-in-out;
+	z-index: 200;
+}
+
+@keyframes confetti {
+	0% {
+		transform: translate(-50%, 0) rotate(0deg);
+	}
+	50% {
+		transform: translate(-50%, 200px) rotate(180deg);
+	}
+	100% {
+		transform: translate(-50%, 400px) rotate(360deg);
+	}
+}
+
+.title-task {
+	overflow: hidden;
+}
+
+.project-show {
+	max-width: 70%;
+	margin: auto;
+}
+
+.proj-comments {
+	max-width: 70%;
+	margin: auto;
+}

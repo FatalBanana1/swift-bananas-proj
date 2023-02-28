@@ -1,0 +1,7 @@
+.notfound-container {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	height: 110vh;
+	padding-top: 10vh;
+}

@@ -1,0 +1,136 @@
+.margin-top {
+	margin-top: 400px;
+}
+.margin-bot {
+	margin-bottom: 200px;
+}
+
+.mtop-10 {
+	margin-top: 10px;
+}
+
+.block {
+	margin: 10px;
+	border: 10px solid;
+	padding: 5px;
+}
+
+/* ---------Color-------------- */
+
+.gray {
+	color: #8d8c7b;
+}
+
+.pink {
+	color: #da3c63;
+}
+
+.lipurple1 {
+	color: #62719b;
+}
+
+.lipurple2 {
+	color: #8493c8;
+}
+.lipurple3 {
+	color: #baa9f5;
+}
+
+.lipurple4:hover {
+	color: #a797e2;
+}
+
+.green {
+	color: #81c074;
+}
+
+.green2 {
+	color: #abbb68;
+}
+.blue1 {
+	color: #547496;
+}
+.dkblue2 {
+	color: #29334c;
+}
+.dkblue1 {
+	color: #111f53;
+}
+.dark {
+	color: #464e6a;
+}
+.lipeach {
+	color: #a2616e;
+}
+.dkpeach {
+	color: #671428;
+}
+.dkgreen1 {
+	color: #3c5311;
+}
+.orange {
+	color: #c56147;
+}
+
+.dkmaroon {
+	color: #39101a87;
+}
+
+.yellow1 {
+	color: #c59747;
+}
+
+/* ----------BK------------- */
+
+.bkgray {
+	background-color: #8d8c7b;
+}
+
+.bkpink {
+	background-color: #da3c63;
+}
+
+.bklipurple1 {
+	background-color: #62719b;
+}
+
+.bklipurple2 {
+	background-color: #8493c8;
+}
+
+.bkgreen {
+	background-color: #81c074;
+}
+
+.bkgreen2 {
+	background-color: #abbb68;
+}
+.bkblue1 {
+	background-color: #547496;
+}
+.bkdkblue2 {
+	background-color: #29334c;
+}
+.bkdkblue1 {
+	background-color: #111f53;
+}
+.bkdark {
+	background-color: #464e6a;
+}
+.bklipeach {
+	background-color: #a2616e;
+}
+.bkdkpeach {
+	background-color: #671428;
+}
+.bkdkgreen1 {
+	background-color: #3c5311;
+}
+.bkorange {
+	background-color: #c56147;
+}
+.yellow1 {
+	background-color: #c59747;
+}
+
+/* ----------------------- */

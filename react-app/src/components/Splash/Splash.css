@@ -1,0 +1,96 @@
+.margin-top {
+	margin-top: 100px;
+}
+.margin-bot {
+	margin-bottom: 200px;
+}
+
+.mtop-10 {
+	margin-top: 10px;
+}
+
+.block {
+	margin: 10px;
+	border: 10px solid;
+	padding: 5px;
+}
+
+.splash {
+	margin-top: 45px;
+	margin-left: 5px;
+	margin-right: 5px;
+	border-radius: 10px;
+	padding: 10px;
+	width: fit-content;
+}
+
+.aa {
+	background-color: rgba(127, 208, 255, 0.2);
+	color: rgba(255, 228, 196, 0.8);
+}
+
+.bb {
+	background-color: rgba(127, 208, 255, 0.2);
+	color: rgba(255, 228, 196, 0.8);
+	margin-left: auto;
+}
+
+.cc {
+	background-color: rgba(127, 208, 255, 0.2);
+	color: rgba(255, 228, 196, 0.8);
+}
+
+.dd {
+	background-color: rgba(127, 208, 255, 0.2);
+	color: rgba(255, 228, 196, 0.8);
+	margin-left: auto;
+}
+
+.ee {
+	background-color: rgba(127, 208, 255, 0.2);
+	color: rgba(255, 228, 196, 0.8);
+}
+
+.ff {
+	background-color: rgba(127, 208, 255, 0.2);
+	color: rgba(255, 228, 196, 0.8);
+	margin-left: auto;
+}
+
+/* anim */
+
+.splash-container {
+	position: relative;
+	background-color: #2069b69a;
+	color: #fff;
+	height: 140vh;
+	overflow: hidden;
+}
+
+.splash-container:before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-image: linear-gradient(
+		to bottom,
+		rgba(0, 0, 0, 0),
+		rgba(0, 0, 0, 0.3)
+	);
+}
+
+.splash {
+	background-color: #2069b69d;
+	animation: fade-in 3s ease-in-out;
+}
+
+@keyframes fade-in {
+	0% {
+		opacity: 0;
+	}
+	100% {
+		opacity: 1;
+	}
+}

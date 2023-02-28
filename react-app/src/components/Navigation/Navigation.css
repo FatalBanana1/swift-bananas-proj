@@ -1,0 +1,31 @@
+/* navigation css */
+/*
+icon attribution link
+<a href="https://www.flaticon.com/free-icons/origami" title="origami icons">Origami icons created by Freepik - Flaticon</a>
+*/
+
+.hidden {
+	display: none;
+	/* display: block; */
+}
+
+.logo-image {
+	height: 25px;
+	width: 25px;
+	object-fit: cover;
+}
+
+.nav-container {
+	display: flex;
+	flex-direction: row;
+	padding: 0px 10px;
+	background-color: rgb(92, 90, 159);
+	background-color: #171c2c;
+	padding-bottom: 7px;
+	width: calc(100% - 20px);
+	position: sticky;
+	top: 0;
+	z-index: 20;
+	height: 35px;
+}
+

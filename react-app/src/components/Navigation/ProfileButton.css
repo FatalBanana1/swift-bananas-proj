@@ -1,0 +1,181 @@
+/* profile button css */
+
+.profile-dropdown {
+	position: absolute;
+	top: 3px;
+	right: 3px;
+	border: solid 3px #344160;
+	border-radius: 15px;
+	box-shadow: 0 0 5px 1px #151414;
+	background-color: #29334c;
+
+	padding: 4px 6px 6px 12px;
+	font-size: 14px;
+	width: 300px;
+	height: 200px;
+}
+
+.no-user-pic {
+	display: flex;
+	flex-direction: row-reverse;
+}
+
+.anterior {
+	opacity: 0;
+	/* transform: translateX(50px); */
+	animation: fade-in 0.4s ease-in-out forwards;
+}
+
+@keyframes fade-in {
+	from {
+		opacity: 0;
+		/* transform: translateX(50px); */
+	}
+	to {
+		opacity: 1;
+		/* transform: translateX(0); */
+	}
+}
+
+#nav-right-container {
+	padding-right: 2px;
+}
+
+.your-profile {
+	/* border-bottom: 1px solid #576c87; */
+	text-decoration: 1px underline;
+	text-underline-offset: 5px;
+}
+
+.profile-button {
+	border: 0;
+	height: 35px;
+	width: 35px;
+}
+
+.users {
+	margin: 0 0 1px 0;
+	padding: 1px;
+	font-size: 9px;
+}
+
+#v-dropdown {
+	margin-top: 7px;
+	margin-left: 0.4vw;
+}
+
+.users-button {
+	width: auto;
+	color: black;
+	border-radius: 6px;
+}
+
+.nav-details {
+	padding: 4px 0px 0px 0px;
+	align-content: flex-end;
+}
+
+#nav-details-log-out {
+	text-decoration: none;
+	padding: 8px 12px;
+	border-radius: 15px;
+	background-color: #3a1d2b;
+	text-align: center;
+}
+
+.dropdown-buttons {
+	border: 0;
+	font-size: 11px;
+}
+
+#nav-details-log-out:hover,
+.dropdown-buttons:hover {
+	/* background-color: rgba(0, 0, 0, 0.075); */
+	color: #c56147;
+}
+
+.button-container {
+	display: flex;
+	flex-direction: row-reverse;
+	justify-content: center;
+	align-items: center;
+}
+
+.no-user-container {
+	display: flex;
+	flex-direction: row;
+}
+
+#nav-members-img {
+	height: inherit;
+	width: inherit;
+	object-fit: cover;
+	border-radius: 100px;
+	box-shadow: 0 0 3px 1px #0c0f14;
+	z-index: 10px;
+}
+#nav-members-img:hover {
+	box-shadow: 0 0 5px #29334c;
+}
+
+.small-drop {
+	padding: 3px;
+}
+
+.baseImage {
+	height: inherit;
+	width: inherit;
+	object-fit: contain;
+}
+
+@media screen and (max-width: 610px) {
+	.no-user {
+		display: none;
+	}
+}
+
+@media screen and (min-width: 611px) {
+	.no-login-hide {
+		display: none;
+	}
+}
+@media screen and (max-width: 410px) {
+	.nav-mid {
+		display: none;
+	}
+}
+
+/* -------------- */
+
+.shower {
+	width: 100%;
+	height: 30px;
+	border: 1px solid rgb(132, 147, 200);
+	border-radius: 4px;
+	overflow: hidden;
+	transition: height 0.3s ease-in;
+	position: relative;
+	bottom: 5px;
+}
+.grower {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border: none;
+	background-color: #34363ee8;
+	transition: transform 0.3s ease-in;
+}
+.grower:hover {
+	background-color: rgba(29, 33, 42, 0.804);
+}
+
+.shower:focus-within {
+	height: 100px;
+	border: 2px solid #d36782c0;
+	/* overflow: visible; */
+}
+
+.shower:focus-within .grower {
+	transform: translateY(0);
+	background-color: rgba(29, 33, 42, 0.804);
+}
