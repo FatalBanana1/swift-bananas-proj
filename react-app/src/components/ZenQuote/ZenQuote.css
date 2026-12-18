@@ -1,0 +1,12 @@
+.welcome-quote {
+	border: 3px solid #9c5c7f49;
+	padding: 0px 10px;
+	border-radius: 15px;
+	margin: 5px 0px;
+	background-color: rgba(97, 86, 194, 0.305);
+	font-size: 10px;
+}
+
+.quote {
+	color: lightgreen;
+}

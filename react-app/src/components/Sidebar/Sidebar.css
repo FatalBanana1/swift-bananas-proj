@@ -19,6 +19,9 @@
 .work-sidebar {
 	margin-top: 5px;
 	font-size: 8px;
+	padding-bottom: 8px;
+	padding-left: 5px;
+	padding-top: 3px;
 }
 
 .wk-len {
@@ -45,7 +48,7 @@
 
 .create-wk {
 	font-size: 0.7rem;
-	width: calc(100% - 10px);
+	width: calc(100% - 20px);
 	text-align: center;
 	margin-top: 10px;
 	margin-left: 5px;
@@ -59,4 +62,31 @@
 .icon {
 	height: 18px;
 	width: 18px;
+}
+
+.hide {
+	visibility: hidden;
+}
+
+#explore-favs {
+	font-size: 11px;
+	padding: 5px;
+	margin-top: 100px;
+	color: #95a6e2;
+}
+
+#explore-favs:hover {
+	color: #d2dcff;
+}
+
+.count-nots {
+	background-color: maroon;
+	height: fit-content;
+	width: fit-content;
+	padding: 1px 4px 1px 1px;
+	border-radius: 5px;
+	position: relative;
+	left: -0.5px;
+	top: -3px;
+	font-size: 11px;
 }

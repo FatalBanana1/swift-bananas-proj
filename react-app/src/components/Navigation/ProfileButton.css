@@ -128,6 +128,11 @@
 	object-fit: contain;
 }
 
+.profile-ct {
+	padding-left: 10px;
+	padding-bottom: 10px;
+}
+
 @media screen and (max-width: 610px) {
 	.no-user {
 		display: none;
@@ -139,12 +144,6 @@
 		display: none;
 	}
 }
-@media screen and (max-width: 410px) {
-	.nav-mid {
-		display: none;
-	}
-}
-
 /* -------------- */
 
 .shower {
@@ -171,7 +170,6 @@
 
 .shower:focus-within {
 	height: 100px;
-	border: 2px solid #d36782c0;
 	/* overflow: visible; */
 }
 

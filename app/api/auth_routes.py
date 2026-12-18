@@ -1,5 +1,5 @@
 from flask import Blueprint, jsonify, session, request, abort
-from app.models import User, db
+from app.models import User, db, Membership, Workspace
 from app.forms import LoginForm
 from app.forms import SignUpForm
 from flask_login import current_user, login_user, logout_user, login_required
@@ -36,7 +36,7 @@ def login():
     form = LoginForm()
     # Get the csrf_token from the request cookie and put it into the
     # form manually to validate_on_submit can be used
-    form["csrf_token"].data = request.cookies["csrf_token"]
+    form["csrf_token"].data = request.cookies.get("csrf_token")
     if form.validate_on_submit():
         # Add the user to the session, we are logged in!
         user = User.query.filter(User.email == form.data["email"]).first()
@@ -59,15 +59,23 @@ def sign_up():
     """
     Creates a new user and logs them in
     """
+    data = request.get_json()
     form = SignUpForm()
-    form["csrf_token"].data = request.cookies["csrf_token"]
+    form["csrf_token"].data = request.cookies.get("csrf_token")
     if form.validate_on_submit():
         user = User(
             username=form.data["username"],
             email=form.data["email"],
             password=form.data["password"],
+            first_name=data["firstName"],
+            last_name=data["lastName"],
         )
         db.session.add(user)
+        db.session.flush()
+        welcome = db.session.get(Workspace, 39)
+        if welcome and welcome.name == "Swift Official" and welcome.public:
+            db.session.add(Membership(user_id=user.id, workspace_id=welcome.id,
+                                      favorite=True, approval=True))
         db.session.commit()
         login_user(user)
         return user.to_dict()
@@ -79,4 +87,4 @@ def unauthorized():
     """
     Returns unauthorized JSON when flask-login authentication fails
     """
-    abort(401, errors="Unauthorized")
+    return {"errors": ["Unauthorized"]}, 401

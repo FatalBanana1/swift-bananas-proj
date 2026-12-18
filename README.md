@@ -1,146 +1,101 @@
-# Swift - by Wasiq Rashid
+# Swift by Wasiq Rashid
 
-## **About**
+Swift is a project and task manager built with **Python and Flask** on the server and **JavaScript, React, and Redux** in the browser. Teams can create workspaces, organize projects, assign tasks and subtasks, comment, and search for workspaces.
 
-Swift is a full-stack web application inspired by Asana, Streaks, Evernote, and Habitica. The build currently supports 6 features for user interactivity:
+[![Swift Home with assigned tasks, recent workspaces and a quick note editor](docs/images/home.jpg)](docs/images/home.jpg)
 
-1. Workspaces: Full CRUD
-2. Projects: Full CRUD
-3. Tasks: Full CRUD
-4. Subtasks: Full CRUD
-5. Comments: Full CRUD
-6. Searchbar
+[Watch the task panel walkthrough (8-second GIF)](docs/images/task-panel.gif) · [Windows setup](#run-locally-on-windows) · [macOS and Linux setup](#manual-setup-on-macos-or-linux)
 
-### Background:
+## Product tour
 
-This app allows users to create a swift workflow with the ability to create projects and tasks and to quickly connect with other members in their team.
+The screenshots follow a fictional design team at **Studio North**. Select any image to open it at full size.
 
-Swift also allows users to assign tasks to others and themselves, enhancing productivity and providing a mechanism to track progress throughout the lifecycle of their project and future projects as well!
-
-I hope you enjoy this as much as I do!
-
-## ✨ **Features**:
-
-### Splash Page
-
-![img](https://media.discordapp.net/attachments/1076703507916275808/1080940962089553951/image.png?width=1714&height=880)
-
-### Explore Workspaces
-
-![img](https://media.discordapp.net/attachments/1076703507916275808/1080941475656912896/image.png?width=1748&height=881)
-
-### Workspaces
-
-![img](https://media.discordapp.net/attachments/1076703507916275808/1080941671900008558/image.png?width=1724&height=880)
+| Splash page | Workspace search |
+| :---: | :---: |
+| [![Swift welcome screen with sign-up and demo options](docs/images/splash.jpg)](docs/images/splash.jpg) | [![Searching for North finds Northside Press and Studio North](docs/images/search.jpg)](docs/images/search.jpg) |
+| **Explore workspaces** | **Workspaces** |
+| [![Nine public workspaces with their members and access levels](docs/images/explore-workspaces.jpg)](docs/images/explore-workspaces.jpg) | [![Studio North with six project cards and individual progress bars](docs/images/workspaces.jpg)](docs/images/workspaces.jpg) |
 
 ### Projects
 
-![img](https://media.discordapp.net/attachments/1076703507916275808/1080941728221102261/image.png?width=1715&height=880)
+**Website launch** has five tasks and three subtasks. Two homepage subtasks are done, so the project is **25% complete** even though the parent task is still open.
 
-### Tasks
+[![Website launch showing two of eight items complete and the homepage subtasks expanded](docs/images/projects.jpg)](docs/images/projects.jpg)
 
-![img](https://media.discordapp.net/attachments/1076703507916275808/1080941802833576046/image.png?width=1741&height=881)
+Open a task or subtask to edit it alongside the list. The highlighted row shows which item you're editing.
 
-### Subtasks
+| Tasks | Subtasks |
+| :---: | :---: |
+| [![Prepare the homepage open in the task panel beside the project list](docs/images/tasks.jpg)](docs/images/tasks.jpg) | [![Review the mobile layout open in the subtask panel with a link to its parent task](docs/images/subtasks.jpg)](docs/images/subtasks.jpg) |
 
-![img](https://media.discordapp.net/attachments/1076703507916275808/1080941852364120164/image.png?width=1737&height=879)
+## Using Swift
 
-### Searchbar
+- **Home** shows assigned tasks, recently created tasks, recently joined workspaces and a quick note editor. Press **Ctrl+K** to search for a workspace or **Ctrl+Enter** to save a note.
+- **My workspaces**, **Explore** and **Favorites** have grid and list views. Use the star on a workspace to add it to Favorites. Owners review join requests under **Members**.
+- **Projects** have tabs for tasks, comments and members. Use **Edit project** or **Edit workspace** to change a description when your role allows it.
+- **Tasks** open in an editor on the right. Click another row or use the arrows to switch tasks. Subtasks start expanded. Use the chevron to collapse a group and **Esc** to close the editor. Search assignees by name or username. Due dates are optional on tasks and subtasks. Choose **Clear** to remove a deadline, then save your changes. Undated items sort last when sorting by due date.
+- **Progress** counts each visible task and subtask once, even when a group is collapsed or filtered. Checking three of four subtasks fills the parent’s bar to 75%. If that parent is still unchecked and there are no other tasks, the project is 60% complete. A manually closed project with no tasks displays 100%.
+- **My notes** holds private notes. Workspace discussions and project comments are shared with members who can access them. **Inbox** separates unread notifications from the full history.
 
-![img](https://media.discordapp.net/attachments/1076703507916275808/1080942388182269972/image.png?width=1944&height=583)
+## Run locally on Windows
 
-## 📁 Installation
+Use Python 3.14 and Node.js 22.12 or newer with npm. In PowerShell, run this command from the repository root.
 
-1. Clone this repository (only this branch)
+```powershell
+.\start.cmd
+```
 
-2. Install dependencies
+The first launch installs missing dependencies in `.venv` and `react-app/node_modules`. The launcher builds the UI, migrates `instance/swift.db`, loads demo data if there are no users, and serves the app on one port. It always uses local SQLite, even if a deployment URL is configured.
 
-    ```bash
-    pipenv install -r requirements.txt
-    ```
+1. Open [Swift](http://127.0.0.1:5000/).
+2. Choose **Log in** and then **Owner** under the demo accounts. The account’s role varies by workspace.
+3. Search for **The Avengers** to open the sample project **Finding the Stones**.
 
-3. Create a **.env** file based on the example with proper settings for your
-   development environment
+Keep the terminal open while using Swift. After changing Python files, press **Ctrl+C** to stop the server and run `.\start.cmd` again. Restarting keeps your local records. Without a configured `SECRET_KEY`, you will sign in again after restarting.
 
-4. Make sure the SQLite3 database connection URL is in the **.env** file
+Run `.\install.cmd` after a dependency change. See the [frontend guide](react-app/README.md) for live UI updates.
 
-5. This starter organizes all tables inside the `flask_schema` schema, defined
-   by the `SCHEMA` environment variable. Replace the value for
-   `SCHEMA` with a unique name, **making sure you use the snake_case
-   convention**.
+## Manual setup on macOS or Linux
 
-6. Get into your pipenv, migrate your database, seed your database, and run your Flask app
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+npm --prefix react-app ci --include=dev
+npm --prefix react-app run build
+python -m flask db upgrade
+python -m flask seed all
+python -m flask run
+```
 
-    ```bash
-    pipenv shell
-    ```
+No cloud credentials are required for local development. S3 avatar uploads require `S3_BUCKET` and AWS credentials. The dashboard uses a local fallback when the external quote service is unavailable. Some original avatars and icons are hosted externally.
 
-    ```bash
-    flask db upgrade
-    ```
+## Test the app
 
-    ```bash
-    flask seed all
-    ```
+Build the frontend first. The tests run against a temporary SQLite database. They cover migrations, repeat seeding, account access, membership approval, private notes, workspace and project changes, task assignment, subtask progress, comments and likes.
 
-    ```bash
-    flask run
-    ```
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
 
-7. To run the React App in development, checkout the [README](./react-app/README.md) inside the `react-app` directory.
+## Preparing for Render
 
-## **Tech Stack**
+Flask checks workspace membership and roles on the server. Before a public release, test the PostgreSQL migrations and access controls in staging, review session and CSRF settings, and decide whether to keep the shared demo accounts. Use disposable data for public demos.
 
-### Languages:
+- Use a Python web service with Node.js available at build time. Set `FLASK_ENV=production`, a random persistent `SECRET_KEY`, and a PostgreSQL `DATABASE_URL`. The default schema is `swift`. Set `SCHEMA` to match an existing database if needed.
+- Build with `pip install -r requirements.txt && npm --prefix react-app ci --include=dev && npm --prefix react-app run build`.
+- Run `python -m flask db upgrade` once per release before starting the new version. Use `python -m flask seed all` only for a fresh demo database.
+- Start with `gunicorn --bind 0.0.0.0:$PORT app:app`. The health endpoint is `/api/health`.
 
-[![JavaScript][javascript-shield]][javascript-url]
-[![Python][python-shield]][python-url]
-[![HTML][html-shield]][html-url]
-[![CSS][css-shield]][css-url]
+## Tech stack
 
-### Backend Development:
-
-[![Flask][flask-shield]][flask-url]
-
-### Frontend Development:
-
-[![react][react-shield]][react-url]
-[![react-router][react-router-shield]][react-router-url]
-[![redux][redux-shield]][redux-url]
-
-### Other Tech:
-
-1. Node.js
-2. SQLAlchemy
-3. PostgreSQL
-4. Flask Alembic
+| Layer | Tools |
+| --- | --- |
+| Frontend | [JavaScript](https://www.javascript.com/), [React](https://react.dev/), [React Router](https://reactrouter.com/), [Redux](https://redux.js.org/), [HTML](https://www.w3.org/html/), [CSS](https://www.w3.org/Style/CSS/Overview.en.html) |
+| Backend | [Python](https://www.python.org/), [Flask](https://flask.palletsprojects.com/en/stable/), SQLAlchemy, Flask-Migrate and Alembic |
+| Database | [SQLite](https://www.sqlite.org/index.html) locally and [PostgreSQL](https://www.postgresql.org/) on Render |
+| Build tools | Node.js, npm and Vite |
 
 ## Database Schema Design
 
-![swift-db-schema]
-
-<!-- MARKDOWN LINKS & IMAGES -->
-
-[swift-db-schema]: ./swift-schema-re.png
-[javascript-shield]: https://img.shields.io/badge/JavaScript-323330?style=for-the-badge&logo=javascript&logoColor=F7DF1E
-[python-shield]: https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white
-[html-shield]: https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white
-[css-shield]: https://img.shields.io/badge/CSS-239120?&style=for-the-badge&logo=css3&logoColor=white
-[flask-shield]: https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white
-[sqlite-shield]: https://img.shields.io/badge/SQLite-07405E?style=for-the-badge&logo=sqlite&logoColor=white
-[postgresql-shield]: https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white
-[react-shield]: https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB
-[react-router-shield]: https://img.shields.io/badge/React_Router-CA4245?style=for-the-badge&logo=react-router&logoColor=white
-[redux-shield]: https://img.shields.io/badge/Redux-593D88?style=for-the-badge&logo=redux&logoColor=white
-[linkedin-shield]: https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white
-[javascript-url]: https://www.javascript.com/
-[python-url]: https://www.python.org/
-[html-url]: https://www.w3.org/html/
-[css-url]: https://www.w3.org/Style/CSS/Overview.en.html
-[flask-url]: https://flask.palletsprojects.com/en/2.2.x/
-[sqlite-url]: https://www.sqlite.org/index.html
-[postgresql-url]: https://www.postgresql.org/
-[react-url]: https://reactjs.org/
-[react-router-url]: https://reactrouter.com/en/main
-[redux-url]: https://redux.js.org/
-[linkedin-url]: https://www.linkedin.com/in/nguyenpeterviet/
+![Swift database schema for users, workspaces, projects, tasks and subtasks](./swift-schema-re.png)

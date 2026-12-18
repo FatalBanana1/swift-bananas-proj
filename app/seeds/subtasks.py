@@ -1,4 +1,5 @@
-from app.models import db, Subtask, environment, SCHEMA
+from app.models import db, Subtask
+from datetime import datetime, timedelta
 from faker import Faker
 from random import choice
 
@@ -17,35 +18,39 @@ def seed_subtasks():
         "https://cdn-icons-png.flaticon.com/512/3845/3845880.png",
         "https://cdn-icons-png.flaticon.com/512/3845/3845851.png",
     ]
-    start_date = "-30y"  # 30 years ago from today
-    end_date = "today"
-    num = list(range(1, 290))
+    start_date = datetime.now()
+    end_date = start_date + timedelta(weeks=100)
+    num = list(range(2, 290))
     users = list(range(1, 15))
-    for i in range(1, 900):
+    for i in range(1, 800):
         temp = Subtask(
             title=faker.text(max_nb_chars=40)[:-1],
             about=faker.text(max_nb_chars=140),
             avatar=choice(pics),
             status=choice(["On Track", "At Risk", "Off Track"]),
             priority=choice(["High", "Medium", "Low"]),
-            public=choice([True, False]),
+            public=True,
             complete=choice([True, False]),
             due=faker.date_between(start_date=start_date, end_date=end_date),
             task_id=choice(num),
-            position=i,
+            position=i+50,
             creator_id=choice(users),
             assignee_id=choice(users),
         )
         db.session.add(temp)
-    db.session.commit
-
-
-def undo_subtasks():
-    if environment == "production":
-        db.session.execute(
-            f"TRUNCATE table {SCHEMA}.subtasks_table RESTART IDENTITY CASCADE;"
+    for i in range(1, 120):
+        temp = Subtask(
+            title=faker.text(max_nb_chars=40)[:-1],
+            about=faker.text(max_nb_chars=140),
+            avatar=choice(pics),
+            status=choice(["On Track", "At Risk", "Off Track"]),
+            priority=choice(["High", "Medium", "Low"]),
+            public=False,
+            complete=choice([True, False]),
+            due=faker.date_between(start_date=start_date, end_date=end_date),
+            task_id=choice(num),
+            position=i+50,
+            creator_id=82,
+            assignee_id=82,
         )
-    else:
-        db.session.execute("DELETE FROM subtasks_table")
-
-    db.session.commit()
+        db.session.add(temp)

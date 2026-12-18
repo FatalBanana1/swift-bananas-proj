@@ -1,0 +1,62 @@
+.notes {
+	width: calc(100% - 8.7vw);
+	padding: 1vw 2vw 4vw 2vw;
+	margin: 0 2vw;
+	border: 0.3vw solid #9c5c7f49;
+	border-radius: 10px;
+	margin-bottom: 100px;
+}
+
+.notes-ct {
+	margin: 10px;
+	margin-top: 20px;
+}
+
+.note {
+	padding-bottom: 5px;
+	margin-bottom: 5px;
+	width: inherit;
+}
+
+.note-input {
+	background-color: transparent;
+	outline: none;
+	border: 0;
+	border-radius: 0;
+	border-bottom: 2px solid gray;
+	border-bottom: 0.3vw solid #9c5c7f49;
+	width: calc(100% - 20px);
+	height: auto;
+}
+
+.new-note-input {
+	background-color: transparent;
+	outline: none;
+	border: 0;
+	border-radius: 0;
+	border-bottom: 2px solid gray;
+	border-bottom: 0.3vw solid #9c5c7f49;
+	width: calc(100% - 10px);
+	height: 30px;
+	cursor: text;
+	min-height: 60px;
+	color: gray;
+	font-size: 0.8rem;
+}
+
+.saved {
+	font-size: 0.5rem;
+}
+
+.hauto {
+	height: auto;
+}
+
+textarea {
+	resize: vertical;
+	min-height: 50px;
+}
+
+.zen {
+	margin-bottom: 70vh;
+}

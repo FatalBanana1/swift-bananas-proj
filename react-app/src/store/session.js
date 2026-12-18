@@ -19,15 +19,10 @@ export const authenticate = () => async (dispatch) => {
 			"Content-Type": "application/json",
 		},
 	});
-	// console.log(`action in auth =====`, response);
+	if (!response.ok) throw new Error("Session check failed");
 
-	if (response.ok) {
-		const data = await response.json();
-		if (data.errors) {
-			return;
-		}
-		dispatch(setUser(data));
-	}
+	const data = await response.json();
+	if (!data.errors) dispatch(setUser(data));
 };
 
 export const login = (email, password) => async (dispatch) => {
@@ -44,13 +39,12 @@ export const login = (email, password) => async (dispatch) => {
 	if (response.ok) {
 		const data = await response.json();
 		dispatch(setUser(data));
-		return data;
 	} else if (response.status < 500) {
 		const data = await response.json();
 		if (data.errors) {
-			// console.log(`return user >>>>>`, data.errors);
+			// console.log(`return user >>>>>`, data);
 			return data.errors.reduce((a, v) => {
-				let [k, val] = v.split(":");
+				let [k, val] = v.split(" : ");
 				a[k] = val;
 				return a;
 			}, {});
@@ -73,25 +67,48 @@ export const logout = () => async (dispatch) => {
 	}
 };
 
-export const signUp = (username, email, password) => async (dispatch) => {
-	const response = await fetch("/api/auth/signup", {
-		method: "POST",
-		headers: {
-			"Content-Type": "application/json",
-		},
-		body: JSON.stringify({
-			username,
-			email,
-			password,
-		}),
-	});
+export const signUp =
+	({ username, email, password, firstName, lastName }) =>
+	async (dispatch) => {
+		const response = await fetch("/api/auth/signup", {
+			method: "POST",
+			headers: {
+				"Content-Type": "application/json",
+			},
+			body: JSON.stringify({
+				username,
+				email,
+				password,
+				firstName,
+				lastName,
+			}),
+		});
 
-	if (response.ok) {
-		const data = await response.json();
-		dispatch(setUser(data));
-		return null;
-	}
-};
+		// if (response.ok) {
+		// 	const data = await response.json();
+		// 	dispatch(setUser(data));
+		// 	return null;
+		// }
+
+		if (response.ok) {
+			const data = await response.json();
+			dispatch(setUser(data));
+			return null;
+		} else if (response.status < 500) {
+			const data = await response.json();
+			// console.log("res = not ok!")
+			if (data.errors) {
+				// console.log("STORE SIGNUP - data.errors:", data.errors);
+				return data.errors.reduce((a, v) => {
+					let [k, val] = v.split(" : ");
+					a[k] = val;
+					return a;
+				}, {});
+			}
+		} else {
+			return ["An error occurred. Please try again."];
+		}
+	};
 
 export default function reducer(state = initialState, action) {
 	switch (action.type) {

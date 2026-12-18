@@ -79,7 +79,7 @@ function defaultState() {
 // const initialState = { search: null };
 
 const searchReducer = (state = defaultState(), action) => {
-	let newState = { ...state };
+	let newState = {};
 	switch (action.type) {
 		case SET_SEARCH_WORKSPACES: {
 			newState.search = action.search.workspaces;

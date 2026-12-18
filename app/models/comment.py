@@ -19,7 +19,7 @@ class Comment(db.Model):
         db.ForeignKey(add_prefix_for_prod("projects_table.id")),
         nullable=True,
     )
-    message = db.Column(db.String, nullable=False)
+    message = db.Column(db.Text, nullable=False)
     image = db.Column(db.Text, nullable=True)
     pinned = db.Column(db.Boolean, nullable=True, default=False)
     public = db.Column(db.Boolean, nullable=False, default=True)
@@ -36,7 +36,9 @@ class Comment(db.Model):
     )
     comment_project = db.relationship("Project", back_populates="project_comments")
     comment_creator = db.relationship("User", back_populates="comment_users")
-    likes = db.relationship("Like", back_populates="comment")
+    likes = db.relationship(
+        "Like", back_populates="comment", cascade="all, delete-orphan"
+    )
 
     def to_dict(self):
         return {
@@ -47,8 +49,25 @@ class Comment(db.Model):
             "pinned": self.pinned,
             "public": self.public,
             "image": self.image,
-            "likes": len(self.likes),
-            "creator": self.comment_creator.to_dict(),
+            "likes": [el.to_dict() for el in self.likes],
+            "creator": self.comment_creator.to_dict2(),
             "created_at": self.created_at,
             "updated_at": self.updated_at,
+        }
+
+    def to_dict_note(self):
+        return {
+            "id": self.id,
+            "message": self.message,
+            "pinned": self.pinned,
+            "public": self.public,
+            "image": self.image,
+            "creator_id": self.creator_id,
+            "created_at": self.created_at,
+            "updated_at": self.updated_at,
+        }
+
+    def to_dict_delete(self):
+        return {
+            "id": self.id,
         }

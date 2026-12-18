@@ -1,0 +1,108 @@
+.assignee-field {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+}
+.assignee-picker {
+  position: relative;
+  min-width: 0;
+}
+.assignee-picker .avatar,
+.empty-avatar {
+  width: 28px;
+  height: 28px;
+}
+.empty-avatar {
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+  color: var(--muted);
+}
+.picker-leading,
+.picker-chevron {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.picker-leading {
+  left: 10px;
+  width: 28px;
+}
+.picker-chevron {
+  right: 0;
+  pointer-events: auto;
+  width: 40px;
+  height: 100%;
+}
+.task-editor .assignee-picker input {
+  padding: 10px 36px 10px 48px;
+  font-size: 0.95rem;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.task-editor .assignee-picker input:disabled {
+  cursor: default;
+}
+.task-editor .assignee-picker input[aria-expanded="true"] {
+  padding-left: 40px;
+  cursor: text;
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.assignee-picker input[aria-expanded="true"] + .picker-chevron svg {
+  transform: rotate(180deg);
+}
+.people-options {
+  position: absolute;
+  inset: calc(100% + 7px) 0 auto;
+  z-index: 1;
+  background: #20212c;
+  border: 1px solid #414357;
+  border-radius: 12px;
+  padding: 5px;
+  max-height: 254px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 12px 28px #07081366;
+}
+.people-options.above {
+  inset: auto 0 calc(100% + 7px);
+}
+.people-options [role="option"] {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  font-weight: 500;
+  font-size: 0.94rem;
+}
+.people-options [role="option"] .cut {
+  flex: 1;
+  line-height: 1.4;
+}
+.people-options [role="option"] small {
+  font-weight: 400;
+  font-size: 0.84rem;
+}
+.people-options [role="option"] > svg {
+  color: var(--accent);
+}
+.people-options [role="option"]:hover {
+  background: #30313f;
+}
+.people-options .highlight {
+  background: #393357;
+}
+.people-options p {
+  padding: 13px 10px;
+  text-align: center;
+  font-size: 0.94rem;
+}

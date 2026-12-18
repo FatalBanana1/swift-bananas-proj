@@ -2,11 +2,9 @@
 
 //types crud - posts
 const READ_ALL_WORKSPACES = `allWorkspaces/READ_ALL`;
-// const READ_USER_WORKSPACES = `workspaces/READ_USER_WORKSPACES`;
-// const READ_WORKSPACE_DETAILS = `workspace/READ_DETAILS`;
-// const CREATE_WORKSPACE = `workspace/CREATE`;
-// const UPDATE_WORKSPACE = `workspace/UPDATE`;
-// const DELETE_WORKSPACE = `workspace/DELETE`;
+const READ_USER_WORKSPACES = `allWorkspaces/READ_USER_WORKSPACES`;
+const READ_USER_ALL_WORKSPACES = `allWorkspaces/READ_USER_ALL_WORKSPACES`;
+
 const RESET_ALL_WORKSPACES = "allWorkspaces/RESET_ALL_WORKSPACES";
 
 //-------------------------------------------------------
@@ -14,37 +12,25 @@ const RESET_ALL_WORKSPACES = "allWorkspaces/RESET_ALL_WORKSPACES";
 // Actions
 
 // GET
-const actionReadAllWorkspaces = (workspaces) => ({
+const actionReadAllWorkspaces = (allWorkspaces) => ({
 	type: READ_ALL_WORKSPACES,
-	workspaces,
+	allWorkspaces,
 });
 
-// // GET BY USER ID
-// const actionReadUserWorkspaces = (workspaces) => ({
-// 	type: READ_USER_WORKSPACES,
-// 	workspaces,
-// });
+// GET BY USER ID - FAV
+const actionReadUserWorkspaces = (allWorkspaces) => ({
+	type: READ_USER_WORKSPACES,
+	allWorkspaces,
+});
 
-// // CREATE
-// const actionCreateWorkspace = (workspace) => ({
-// 	type: CREATE_WORKSPACE,
-// 	workspace,
-// });
-
-// // EDIT
-// export const actionUpdateWorkspace = (workspace) => ({
-// 	type: UPDATE_WORKSPACE,
-// 	workspace,
-// });
-
-// // DELETE
-// export const actionDeleteWorkspace = (workspace) => ({
-// 	type: DELETE_WORKSPACE,
-// 	workspace,
-// });
+// GET BY USER ID - USER
+const actionUserONLYWorkspaces = (allWorkspaces) => ({
+	type: READ_USER_ALL_WORKSPACES,
+	allWorkspaces,
+});
 
 // RESET
-export const actionResetAllWorkspaces = () => ({
+export const actionResetALLWorkspaces = () => ({
 	type: RESET_ALL_WORKSPACES,
 });
 
@@ -54,163 +40,114 @@ export const actionResetAllWorkspaces = () => ({
 
 // GET: Get All
 // Route: /api/workspaces
-export const thunkReadAllWorkspaces = () => async (dispatch) => {
-	let response = await fetch(`/api/workspaces/`);
+export const thunkReadAllWorkspaces = (page) => async (dispatch) => {
+	let response = await fetch(`/api/workspaces?page=${page}`);
 
 	if (response.ok) {
 		const data = await response.json();
 		dispatch(actionReadAllWorkspaces(data));
 		return data;
+	} else if (response.status < 500) {
+		const data = await response.json();
+		if (data.errors) {
+			return data.errors;
+		}
+	} else {
+		return ["An error occurred. Please try again."];
 	}
-	// else if (response.status < 500) {
-	// 	const data = await response.json();
-	// 	if (data.errors) {
-	// 		return data.errors;
-	// 	}
-	// } else {
-	// 	return ["An error occurred. Please try again."];
-	// }
 };
 
-// // GET: Get ALL by user id
-// export const thunkReadUserWorkspaces = () => async (dispatch) => {
-// 	let response = await fetch(`/api/workspaces/user`);
+// GET: Get top 5 favs
+export const thunkReadUserWorkspaces = () => async (dispatch) => {
+	let response = await fetch(`/api/workspaces/favs`);
 
-// 	if (response.ok) {
-// 		const workspaces = await response.json();
-// 		dispatch(actionReadUserWorkspaces(workspaces.workspaces));
-// 		return workspaces.workspaces;
-// 	} else if (response.status < 500) {
-// 		const data = await response.json();
-// 		if (data.errors) {
-// 			return data.errors;
-// 		}
-// 	} else {
-// 		return ["An error occurred. Please try again."];
-// 	}
-// };
+	if (response.ok) {
+		const workspaces = await response.json();
+		dispatch(actionReadUserWorkspaces(workspaces));
+		return workspaces;
+	} else if (response.status < 500) {
+		const data = await response.json();
+		if (data.errors) {
+			return data.errors;
+		}
+	} else {
+		return ["An error occurred. Please try again."];
+	}
+};
 
-// // CREATE
-// export const thunkCreateworkspace = (workspace) => async (dispatch) => {
-// 	const response = await fetch(`/api/workspaces/`, {
-// 		method: "POST",
-// 		headers: { "Content-Type": "application/json" },
-// 		body: JSON.stringify(workspace),
-// 	});
+// GET: Get ALL by user id
+export const thunkReadFAVWorkspaces = (page) => async (dispatch) => {
+	let response = await fetch(`/api/workspaces/favs/all?page=${page}`);
 
-// 	if (response.ok) {
-// 		const newworkspace = await response.json();
-// 		dispatch(actionCreateWorkspace(newworkspace.workspace));
-// 		return newworkspace.workspace;
-// 	} else if (response.status < 500) {
-// 		const data = await response.json();
-// 		if (data.errors) {
-// 			return data.errors;
-// 		}
-// 	} else {
-// 		return ["An error occurred. Please try again."];
-// 	}
-// };
+	if (response.ok) {
+		const workspaces = await response.json();
+		dispatch(actionReadUserWorkspaces(workspaces));
+		return workspaces;
+	} else if (response.status < 500) {
+		const data = await response.json();
+		if (data.errors) {
+			return data.errors;
+		}
+	} else {
+		return ["An error occurred. Please try again."];
+	}
+};
 
-// // EDIT
-// export const thunkUpdateworkspace =
-// 	(workspaceId, workspace) => async (dispatch) => {
-// 		const response = await fetch(`/api/workspaces/${workspaceId}`, {
-// 			method: "PUT",
-// 			headers: { "Content-Type": "application/json" },
-// 			body: JSON.stringify(workspace),
-// 		});
+// GET: Get ALL by user id
+export const thunkUserONLYWorkspaces = (page) => async (dispatch) => {
+	let response = await fetch(`/api/workspaces/user?page=${page}`);
 
-// 		if (response.ok) {
-// 			const updatedworkspace = await response.json();
-// 			dispatch(
-// 				actionUpdateWorkspace(workspaceId, updatedworkspace.workspace)
-// 			);
-// 			// console.log("EDIT THUNK==============>", updatedworkspace);
-// 			return updatedworkspace.workspace;
-// 		} else if (response.status < 500) {
-// 			const data = await response.json();
-// 			// console.log("EDIT THUNK ELSE IF ==========>", data);
-// 			if (data.errors) {
-// 				return data.errors;
-// 			}
-// 		} else {
-// 			return ["An error occurred. Please try again."];
-// 		}
-// 	};
-
-// // DELETE
-// export const thunkDeleteworkspace = (workspaceId) => async (dispatch) => {
-// 	const response = await fetch(`/api/workspaces/${workspaceId}`, {
-// 		method: "DELETE",
-// 		headers: { "Content-Type": "application/json" },
-// 	});
-// 	// console.log("DELETE THUNK", response);
-// 	if (response.ok) {
-// 		const deletedworkspace = await response.json(); // { workspace : { ... }}
-// 		// console.log("response ok", deletedworkspace.workspace);
-// 		// TO DO:  import actionDeleteChannel, dispatch delete action for each channel in deletedworkspace.workspace.channels
-// 		// OR: Create new channel action to reset channel store
-// 		dispatch(actionDeleteWorkspace(deletedworkspace.workspace));
-// 		return deletedworkspace.workspace;
-// 	} else if (response.status < 500) {
-// 		const data = await response.json();
-// 		if (data.errors) {
-// 			return data.errors;
-// 		}
-// 	} else {
-// 		return ["An error occurred. Please try again."];
-// 	}
-// };
+	if (response.ok) {
+		const workspaces = await response.json();
+		dispatch(actionUserONLYWorkspaces(workspaces));
+		return workspaces;
+	} else if (response.status < 500) {
+		const data = await response.json();
+		if (data.errors) {
+			return data.errors;
+		}
+	} else {
+		return ["An error occurred. Please try again."];
+	}
+};
 
 //-------------------------------------------------------
 
 //reducer
 
 function defaultState() {
-	const initialState = {};
+	const initialState = { all: {}, fav: {}, user: {} };
 	return initialState;
 }
 
 const allWorkspacesReducer = (state = defaultState(), action) => {
-	let newState;
+	let newState = { all: {}, fav: { ...state.fav }, user: {} };
 
 	switch (action.type) {
 		case READ_ALL_WORKSPACES:
-			newState = {};
 			action.allWorkspaces.allWorkspaces.forEach(
-				(el) => (newState[el.id] = el)
+				(el) => (newState.all[el.id] = el)
 			);
 			return newState;
 
-		// case READ_USER_WORKSPACES:
-		// 	newState = { ...state };
-		// 	action.workspaces.forEach((el) => (newState[el.id] = el));
-		// 	return newState;
+		case READ_USER_WORKSPACES:
+			// console.log("Read THUNK++++++++++++++>>>>>>>>>>>>", action);
+			newState = {
+				all: { ...state.all },
+				fav: {},
+				user: { ...state.user },
+			};
+			action.allWorkspaces.allWorkspaces.forEach(
+				(el) => (newState.fav[el.id] = el)
+			);
+			return newState;
 
-		// case CREATE_WORKSPACE:
-		// 	// console.log("CREATE THUNK++++++++++++++>>>>>>>>>>>>", action);
-		// 	newState = { ...state };
-		// 	newState[action.workspace.id] = action.workspace;
-		// 	return newState;
-
-		// case DELETE_WORKSPACE:
-		// 	// console.log(`DELETE reducer====>>>>>`);
-		// 	newState = { ...state };
-		// 	// remove deleted workspace from workspace store
-		// 	// console.log("DELETE REDUCER");
-		// 	// console.log("ID TO DELETE", action.workspace.id);
-		// 	// console.log(newState);
-		// 	delete newState[action.workspace.id];
-		// 	// console.log("NEW STATE", newState);
-		// 	return newState;
-
-		// case UPDATE_WORKSPACE:
-		// 	// console.log(`UPDATE reducer====>>>>>`);
-		// 	newState = { ...state };
-		// 	newState[action.workspace.id] = action.workspace;
-		// 	// console.log("NEW UPDATE STATE==============>>>>", action.workspace);
-		// 	return newState;
+		case READ_USER_ALL_WORKSPACES:
+			// console.log("Read THUNK++++++++++++++>>>>>>>>>>>>", action);
+			action.allWorkspaces.allWorkspaces.forEach(
+				(el) => (newState.user[el.id] = el)
+			);
+			return newState;
 
 		case RESET_ALL_WORKSPACES:
 			return defaultState();

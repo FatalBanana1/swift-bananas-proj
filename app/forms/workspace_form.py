@@ -4,5 +4,5 @@ from wtforms.validators import DataRequired
 
 
 class WorkspaceForm(FlaskForm):
-    name = StringField("Name", validators=[DataRequired()])
-    about = StringField("About")
+    name = StringField("name", validators=[DataRequired()])
+    title = StringField("title")

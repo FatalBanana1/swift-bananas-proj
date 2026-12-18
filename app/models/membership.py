@@ -19,7 +19,7 @@ class Membership(db.Model):
     )
     access = db.Column(
         db.String,
-        default="view",
+        default="View",
         nullable=False,
     )
     favorite = db.Column(db.Boolean, nullable=False, default=False)
@@ -41,7 +41,6 @@ class Membership(db.Model):
             "approval": self.approval,
             "favorite": self.favorite,
             "created_at": self.created_at,
-            "updated_at": self.updated_at,
             "workspaces": self.workspace_members.to_dict(),
         }
 
@@ -60,13 +59,13 @@ class Membership(db.Model):
         return {
             "id": self.id,
             "workspace_id": self.workspace_id,
-            "user": self.user_member.to_dict(),
+            "user": self.user_member.to_dict2(),
             "access": self.access,
             "favorite": self.favorite,
             "approval": self.approval,
             "created_at": self.created_at,
-            "updated_at": self.updated_at,
         }
+
     def to_dict3(self):
         return {
             "id": self.id,
@@ -76,5 +75,20 @@ class Membership(db.Model):
             "favorite": self.favorite,
             "approval": self.approval,
             "created_at": self.created_at,
-            "updated_at": self.updated_at,
+        }
+
+    def to_dict_curr(self):
+        return {
+            "id": self.id,
+            "user": self.user_member.to_dict_creator(),
+        }
+
+    def to_dict_priority(self):
+        return {
+            "id": self.id,
+            "workspace_id": self.workspace_id,
+            "access": self.access,
+            "approval": self.approval,
+            "favorite": self.favorite,
+            "workspace": self.workspace_members.to_dict_project(),
         }

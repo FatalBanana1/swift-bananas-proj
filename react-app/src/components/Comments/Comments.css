@@ -1,0 +1,69 @@
+.comment-likes {
+	/* background-color: red; */
+	position: relative;
+	top: -5px;
+	width: fit-content;
+	background-color: rgba(78, 85, 185, 0.486);
+	padding: 4px 8px;
+	border-radius: 12px;
+	border: 1px solid rgba(128, 128, 128, 0.3);
+	cursor: pointer;
+}
+
+.comment-form {
+	overflow: visible;
+	width: inherit;
+}
+
+.commentbuttonedit {
+	font-size: 10px;
+	border-radius: 20px;
+	padding: 4px 8px;
+	background-color: black;
+	border: 1.5px solid rgb(165, 165, 165);
+	color: rgb(165, 165, 165);
+}
+
+.commentbuttonedit:hover {
+	font-size: 10px;
+	border-radius: 20px;
+	padding: 4px 8px;
+	background-color: black;
+	cursor: pointer;
+	border: 1.5px solid #a5e898;
+	color: #a5e898;
+}
+
+.commentbuttondelete {
+	margin-left: 15px;
+	font-size: 10px;
+	border-radius: 20px;
+	padding: 4px 8px;
+	background-color: black;
+	border: 1.5px solid rgb(165, 165, 165);
+	color: rgb(165, 165, 165);
+}
+
+.commentbuttondelete:hover {
+	font-size: 10px;
+	border-radius: 20px;
+	padding: 4px 8px;
+	background-color: black;
+	cursor: pointer;
+	border: 1.5px solid #c56147;
+	color: #c56147;
+}
+
+.editinputwidth {
+	width: calc(100% - 23px);
+	border: 1px solid #d36782;
+}
+
+.comment-error {
+	position: absolute;
+}
+
+.comment-error-edit {
+	position: absolute;
+	margin-left: 5%;
+}

@@ -1,11 +1,12 @@
 import { createStore, combineReducers, applyMiddleware, compose } from "redux";
-import thunk from "redux-thunk";
+import { thunk } from "redux-thunk";
 import session from "./session";
 import searchReducer from "./search";
 import workspaceReducer from "./workspaces";
 import allWorkspacesReducer from "./allWorkspaces";
 import projectsReducer from "./projects";
 import commentsReducer from "./comments";
+import notsReducer from "./notifications";
 
 const rootReducer = combineReducers({
 	session,
@@ -14,18 +15,12 @@ const rootReducer = combineReducers({
 	allWorkspaces: allWorkspacesReducer,
 	projects: projectsReducer,
 	comments: commentsReducer,
+	nots: notsReducer,
 });
 
-let enhancer;
-
-if (process.env.NODE_ENV === "production") {
-	enhancer = applyMiddleware(thunk);
-} else {
-	const logger = require("redux-logger").default;
-	const composeEnhancers =
-		window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose;
-	enhancer = composeEnhancers(applyMiddleware(thunk, logger));
-}
+const composeEnhancers =
+	(import.meta.env.DEV && typeof window !== "undefined" && window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__) || compose;
+const enhancer = composeEnhancers(applyMiddleware(thunk));
 
 const configureStore = (preloadedState) => {
 	return createStore(rootReducer, preloadedState, enhancer);

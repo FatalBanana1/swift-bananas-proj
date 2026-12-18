@@ -5,16 +5,18 @@
 	flex-direction: column;
 	justify-content: center;
 	align-items: center;
-	height: auto;
+	/* height: auto;
 	max-height: 95vh;
-	width: auto;
-	max-width: 90vw;
-	border: solid 0.5px black;
+	max-width: 90vw; */
+	width: 300px;
+	max-width: 100%;
+	background-color: #111f53;
+
 	box-shadow: 0 0 100px 10px rgba(0, 0, 0, 0.7);
 	border-radius: 8px;
 	padding: 5px;
-	overflow-y: scroll;
-	overflow-x: auto;
+	/* overflow-x: hidden; */
+	overflow-y: auto;
 }
 
 .sign-up-container {
@@ -37,22 +39,24 @@
 }
 
 .signup {
-	/* background-color: blue; */
 	font-size: 8px;
 	display: flex;
 	flex-direction: column;
-	align-items: flex-end;
-	margin: 5px;
+	align-items: center;
+	margin-top: 10px;
+	margin-bottom: 10px;
 }
 
 .signup-button {
 	width: 70px;
-	background-color: rgb(247, 60, 39);
+	background-color: #21357e;
 	color: white;
 	border-radius: 6px;
 	border: 0;
 	height: 23px;
 	font-size: 10px;
+	margin-top: 5px;
+	align-self: center;
 }
 
 .signup-form {
@@ -61,6 +65,10 @@
 	flex-direction: column;
 	justify-self: center;
 	width: 180px;
+	width: 100%;
+	margin-bottom: 15px;
+	margin-left: auto;
+	margin-right: auto;
 }
 
 .form-icon {
@@ -82,4 +90,13 @@
 
 input {
 	font-size: 12px;
+}
+
+.err {
+	position: absolute;
+	display: flex;
+	flex-direction: row;
+	top: auto;
+	/* justify-content: center; */
+	/* word-break: break-all; */
 }

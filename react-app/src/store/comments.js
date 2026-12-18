@@ -11,26 +11,26 @@ const RESET_COMMENTS = "comment/RESET_COMMENTS";
 
 // Actions
 
-// GET BY USER ID
+// GET
 const actionReadComments = (comments) => ({
 	type: READ_COMMENTS,
 	comments,
 });
 
 // CREATE
-const actionCreateProject = (comment) => ({
+const actionCreateComment = (comment) => ({
 	type: CREATE_COMMENT,
 	comment,
 });
 
 // EDIT
-export const actionUpdateProject = (comment) => ({
+export const actionUpdateComment = (comment) => ({
 	type: UPDATE_COMMENT,
 	comment,
 });
 
 // DELETE
-export const actionDeleteProject = (comment) => ({
+export const actionDeleteComment = (comment) => ({
 	type: DELETE_COMMENT,
 	comment,
 });
@@ -68,27 +68,14 @@ export const thunkReadComments = (payload) => async (dispatch) => {
 
 // CREATE
 export const thunkCreateComment = (payload) => async (dispatch) => {
-	let response;
-	if (payload && payload.projectId) {
-		response = await fetch(
-			`/api/comments/${payload.workspaceId}/${payload.projectId}`,
-			{
-				method: "POST",
-				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify(payload),
-			}
-		);
-	} else {
-		response = await fetch(`/api/comments/${payload.workspaceId}`, {
-			method: "POST",
-			headers: { "Content-Type": "application/json" },
-			body: JSON.stringify(payload),
-		});
-	}
-
+	let response = await fetch(`/api/comments/`, {
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify(payload),
+	});
 	if (response.ok) {
 		const data = await response.json();
-		dispatch(actionCreateProject(data));
+		dispatch(actionCreateComment(data));
 		return data;
 	} else if (response.status < 500) {
 		const data = await response.json();
@@ -102,27 +89,15 @@ export const thunkCreateComment = (payload) => async (dispatch) => {
 
 // EDIT
 export const thunkUpdateComment = (payload) => async (dispatch) => {
-	let response;
-	if (payload && payload.projectId) {
-		response = await fetch(
-			`/api/comments/${payload.workspaceId}/${payload.projectId}`,
-			{
-				method: "PUT",
-				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify(payload),
-			}
-		);
-	} else {
-		response = await fetch(`/api/comments/${payload.workspaceId}`, {
-			method: "PUT",
-			headers: { "Content-Type": "application/json" },
-			body: JSON.stringify(payload),
-		});
-	}
+	let response = await fetch(`/api/comments/${payload.id}`, {
+		method: "PUT",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify(payload),
+	});
 
 	if (response.ok) {
 		const data = await response.json();
-		dispatch(actionUpdateProject(data));
+		dispatch(actionUpdateComment(data));
 		return data;
 	} else if (response.status < 500) {
 		const data = await response.json();
@@ -135,28 +110,103 @@ export const thunkUpdateComment = (payload) => async (dispatch) => {
 };
 
 // DELETE
-export const thunkDeleteproject = (payload) => async (dispatch) => {
-	let response;
-	if (payload && payload.projectId) {
-		response = await fetch(
-			`/api/comments/${payload.workspaceId}/${payload.projectId}`,
-			{
-				method: "DELETE",
-				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify(payload),
-			}
-		);
-	} else {
-		response = await fetch(`/api/comments/${payload.workspaceId}`, {
-			method: "DELETE",
-			headers: { "Content-Type": "application/json" },
-			body: JSON.stringify(payload),
-		});
-	}
+export const thunkDeleteComment = (payload) => async (dispatch) => {
+	let response = await fetch(`/api/comments/${payload.id}`, {
+		method: "DELETE",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify(payload),
+	});
 
 	if (response.ok) {
 		const data = await response.json();
-		dispatch(actionDeleteProject(data));
+		dispatch(actionDeleteComment(data));
+		return data;
+	} else if (response.status < 500) {
+		const data = await response.json();
+		if (data.errors) {
+			return data.errors;
+		}
+	} else {
+		return ["An error occurred. Please try again."];
+	}
+};
+
+//-------------------------------------------------------
+
+// CREATE
+export const thunkCreateLike = (payload) => async (dispatch) => {
+	let response = await fetch(`/api/likes/`, {
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify(payload),
+	});
+
+	if (response.ok) {
+		const data = await response.json();
+		dispatch(actionUpdateComment(data));
+		return data;
+	} else if (response.status < 500) {
+		const data = await response.json();
+		if (data.errors) {
+			return data.errors;
+		}
+	} else {
+		return ["An error occurred. Please try again."];
+	}
+};
+
+// DELETE
+export const thunkDeleteLike = (payload) => async (dispatch) => {
+	let response = await fetch(`/api/likes/${payload.id}`, {
+		method: "DELETE",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify(payload),
+	});
+
+	if (response.ok) {
+		const data = await response.json();
+		dispatch(actionUpdateComment(data));
+		return data;
+	} else if (response.status < 500) {
+		const data = await response.json();
+		if (data.errors) {
+			return data.errors;
+		}
+	} else {
+		return ["An error occurred. Please try again."];
+	}
+};
+
+//-------------------------------------------------------
+
+// NOTES
+
+// GET: Get ALL by id
+export const thunkReadNotes = () => async (dispatch) => {
+	let response = await fetch(`/api/comments/user`);
+	if (response.ok) {
+		const data = await response.json();
+		dispatch(actionReadComments(data));
+		return data;
+	} else if (response.status < 500) {
+		const data = await response.json();
+		if (data.errors) {
+			return data.errors;
+		}
+	} else {
+		return ["An error occurred. Please try again."];
+	}
+};
+
+// CREATE
+export const thunkCreateNote = () => async (dispatch) => {
+	let response = await fetch(`/api/comments/user`, {
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+	});
+	if (response.ok) {
+		const data = await response.json();
+		dispatch(actionCreateComment(data));
 		return data;
 	} else if (response.status < 500) {
 		const data = await response.json();
@@ -181,27 +231,24 @@ const commentsReducer = (state = defaultState(), action) => {
 	let newState;
 	switch (action.type) {
 		case READ_COMMENTS:
-			// console.log("Read THUNK++++++++++++++>>>>>>>>>>>>", action);
-			newState = { ...state };
+			newState = {};
 			action.comments.comments.forEach((el) => (newState[el.id] = el));
 			return newState;
 
 		case CREATE_COMMENT:
-			// console.log("CREATE THUNK++++++++++++++>>>>>>>>>>>>", action);
 			newState = { ...state };
-			newState[action.comment.id] = action.comment;
+			newState[action.comment.comment.id] = action.comment.comment;
 			return newState;
 
 		case DELETE_COMMENT:
-			// console.log(`DELETE reducer====>>>>>`);
 			newState = { ...state };
-			delete newState[action.comment.id];
+			delete newState[action.comment.comment.id];
 			return newState;
 
 		case UPDATE_COMMENT:
-			// console.log(`UPDATE reducer====>>>>>`);
+			// console.log(`UPDATE reducer====>>>>>`, action);
 			newState = { ...state };
-			newState[action.comment.id] = action.comment;
+			newState[action.comment.comment.id] = action.comment.comment;
 			return newState;
 
 		case RESET_COMMENTS:

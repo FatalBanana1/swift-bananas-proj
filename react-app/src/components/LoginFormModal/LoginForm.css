@@ -21,7 +21,7 @@
 }
 
 .login-form-container {
-	width: 130px;
+	width: 100%;
 	color: #5e68b2;
 }
 
@@ -48,11 +48,12 @@
 	border: 0;
 	height: 24px;
 	margin-bottom: 10px;
+	background-color: #21357e;
 	margin-top: 10px;
 }
 
 #login-button:hover {
-	background-color: #21357e;
+	background-color: #2f4597;
 }
 
 #delete-group-button {
@@ -88,4 +89,10 @@
 .errors-li-login {
 	font-size: 12px;
 	margin-right: 45px;
+}
+
+.form-names {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
 }

@@ -1,4 +1,4 @@
-from app.models import db, Project, environment, SCHEMA
+from app.models import db, Project
 from faker import Faker
 from random import choice
 
@@ -18,9 +18,20 @@ icons = [
 
 
 def seed_projects():
+    temp1 = Project(
+        title="Finding the Stones",
+        about="Help us find those stones ASAP!",
+        template="checklist",
+        workspace_id=40,
+        creator_id=82,
+        status="Searching",
+        icon="https://nerdbot.com/ezoimgfmt/lh3.googleusercontent.com/gWv8X5LQdfp3C2i4nVYECYB9byNDnzhpG57lIhZauDMYnB0NpgFWOh9mpAkkXHK1ukzgVaFS7XOYuj-bQARTWZH6H4iXLEchGUFi74mbMVbbMxtgcAubHppYpInT_l0RRwqqCjb9?ezimgfmt=rs:372x279/rscb1/ngcb1/notWebP",
+        pinned=True,
+    )
+    db.session.add(temp1)
     num = list(range(1, 39))
     users = list(range(1, 15))
-    for _ in range(1, 80):
+    for _ in range(1, 120):
         temp = Project(
             title=faker.text(max_nb_chars=40)[:-1],
             about=faker.text(max_nb_chars=140),
@@ -32,27 +43,3 @@ def seed_projects():
             pinned=choice([True, False]),
         )
         db.session.add(temp)
-        db.session.commit
-
-
-def undo_projects():
-    if environment == "production":
-        db.session.execute(
-            f"TRUNCATE table {SCHEMA}.projects_table RESTART IDENTITY CASCADE;"
-        )
-    else:
-        db.session.execute("DELETE FROM projects_table")
-    db.session.commit()
-
-    # w1 = Project(
-    #     title=faker.text(max_nb_chars=40)[:-1],
-    #     about=faker.text(max_nb_chars=160),
-    #     template=choice([True, False]),
-    #     icon=choice(icons),
-    #     workspace_id=choice(num),
-    #     status=faker.text(max_nb_chars=150),
-    #     pinned=choice([True, False]),
-    # )
-
-    # db.session.add_all([w1])
-    # db.session.commit()

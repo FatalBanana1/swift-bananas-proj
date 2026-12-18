@@ -18,15 +18,14 @@
 }
 
 .project-deets {
-	width: inherit;
-	max-width: 95%;
+	width: 90%;
 	font-size: 1rem;
 }
 
 .box-project {
 	border: 3px solid #9c5c7f49;
 	background-color: rgba(97, 86, 194, 0.4);
-	box-shadow: 0 0 15px 1px #0e03065a;
+	box-shadow: 0 0 15px 1px #0000001e;
 	padding: 10px;
 	border-radius: 15px;
 }
@@ -57,14 +56,25 @@
 
 .project-task-width {
 	width: calc(100% - 30px);
+	height: 35px;
 	padding: 0px 15px;
 	padding-bottom: 10px;
-	border-bottom: 1.5px solid #8493c8a8;
+	border-bottom: 1.5px solid #8493c848;
 	margin-top: 8px;
+	margin-bottom: 20px;
+}
+.wk-task-width {
+	width: calc(100% - 10px);
+	padding: 0px 15px;
+	height: 35px;
+	padding-bottom: 10px;
+	border-bottom: 1.5px solid #8493c848;
+	margin-top: 8px;
+	margin-bottom: 20px;
 }
 
 .underline-white {
-	border-bottom: 1.5px solid #8493c8a8;
+	border-bottom: 1.5px solid #8493c848;
 }
 
 #underline-list {
@@ -107,7 +117,7 @@
 
 .dotassignee {
 	display: block;
-	border: 2px dashed rgb(210, 210, 210);
+	border: 2px dashed rgba(210, 210, 210, 0.486);
 	height: 18px;
 	width: 18px;
 	padding: 2px;
@@ -115,12 +125,12 @@
 	border-radius: 50%;
 }
 
+/*
 .dotassignee:hover {
 	background-color: rgba(128, 128, 128, 0.168);
 	color: transparent;
-	/* border: 2px solid goldenrod; */
 	border: 2px solid #a5e898;
-}
+} */
 
 /* conf */
 
@@ -158,4 +168,35 @@
 .proj-comments {
 	max-width: 70%;
 	margin: auto;
+}
+
+.delete-button {
+	font-size: 10px;
+	border: 1.5px solid #c56147;
+	border-radius: 20px;
+	padding: 4px 8px;
+	background-color: black;
+}
+
+.delete-button:hover {
+	background-color: #18191de8;
+}
+
+.create-task {
+	font-size: 1rem;
+	margin: 1px 10px;
+	margin-left: 15px;
+	border: 1.3px solid gray;
+	/* border: 1.3px solid #bfb1f1; */
+	color: gray;
+	/* color: #bfb1f1; */
+	border-radius: 99999px;
+	padding: 0px 7px;
+	padding-bottom: 2px;
+	position: relative;
+	display: inline-block;
+}
+.create-task:hover {
+	border: 1.3px solid white;
+	color: white;
 }

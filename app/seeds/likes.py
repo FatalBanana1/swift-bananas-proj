@@ -1,4 +1,4 @@
-from app.models import db, Like, environment, SCHEMA
+from app.models import db, Like
 from faker import Faker
 from random import choice
 
@@ -15,15 +15,3 @@ def seed_likes():
             creator_id=choice(users),
         )
         db.session.add(temp1)
-    db.session.commit
-
-
-def undo_likes():
-    if environment == "production":
-        db.session.execute(
-            f"TRUNCATE table {SCHEMA}.likes_table RESTART IDENTITY CASCADE;"
-        )
-    else:
-        db.session.execute("DELETE FROM likes_table")
-
-    db.session.commit()

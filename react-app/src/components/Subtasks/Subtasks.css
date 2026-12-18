@@ -1,0 +1,38 @@
+.subtask-start {
+	margin-left: 3vw;
+}
+
+.subtask-modal {
+	height: 100vh;
+	width: 29vw;
+	position: fixed;
+	right: 0;
+	bottom: 0;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background-color: #171c2c;
+	z-index: 11;
+	border-radius: 20px 20px 0px 0px;
+	/* border: 0.3vw solid #4164aa83; */
+	border-bottom: 0px;
+	border-right: 0px;
+	padding: 3vh 2vw;
+	animation: slide-left 0.5s ease-in-out forwards;
+}
+
+@keyframes slide-left {
+	from {
+		right: -100%;
+	}
+	to {
+		right: 0;
+	}
+}
+
+.taskmodalfont {
+	font-size: 1vw;
+	/* align-self: flex-start; */
+	max-width: 15vw;
+	margin-bottom: 10px;
+}

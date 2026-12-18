@@ -1,54 +1,52 @@
+import click
 from flask.cli import AppGroup
-from .users import seed_users, undo_users
-from .memberships import seed_memberships, undo_memberships
-from .workspaces import seed_workspaces, undo_workspaces
-from .projects import seed_projects, undo_projects
-from .tasks import seed_tasks, undo_tasks
-from .subtasks import seed_subtasks, undo_subtasks
-from .notifications import seed_notifications, undo_notifications
-from .comments import seed_comments, undo_comments
-from .likes import seed_likes, undo_likes
+from sqlalchemy import text
 
-from app.models.db import db, environment, SCHEMA
+from app.models import db, User, environment, SCHEMA, Workspace
+from .users import seed_users
+from .memberships import seed_memberships
+from .workspaces import seed_workspaces
+from .projects import seed_projects
+from .tasks import seed_tasks
+from .subtasks import seed_subtasks
+from .notifications import seed_notifications
+from .comments import seed_comments
+from .likes import seed_likes
 
-# Creates a seed group to hold our commands
-# So we can type `flask seed --help`
 seed_commands = AppGroup("seed")
 
 
-# Creates the `flask seed all` command
 @seed_commands.command("all")
 def seed():
-    if environment == "production":
-        undo_memberships()
-        undo_notifications()
-        undo_likes()
-        undo_comments()
-        undo_subtasks()
-        undo_tasks()
-        undo_projects()
-        undo_workspaces()
-        undo_users()
-    seed_users()
-    seed_workspaces()
-    seed_projects()
-    seed_tasks()
-    seed_subtasks()
-    seed_comments()
-    seed_likes()
-    seed_notifications()
-    seed_memberships()
+    """Insert the linked demo data only once, in a single transaction."""
+    with db.session.begin():
+        if db.session.query(User.id).first():
+            click.echo("Users already exist. Skipping demo data.")
+            return
+        click.echo("Creating Swift demo data...")
+        for populate in (
+            seed_users, seed_workspaces, seed_projects, seed_tasks, seed_subtasks,
+            seed_comments, seed_likes, seed_memberships, seed_notifications,
+        ):
+            populate()
+            db.session.flush()
+            if populate is seed_workspaces:
+                # The original fixture uses these IDs throughout its relationships.
+                if (User.query.filter_by(email="hammertime@gmail.com").one().id != 82
+                        or db.session.get(Workspace, 39) is None
+                        or db.session.get(Workspace, 39).name != "Swift Official"):
+                    raise click.ClickException("Demo data requires a fresh database.")
+    click.echo("Swift demo data is ready.")
 
 
-# Creates the `flask seed undo` command
 @seed_commands.command("undo")
+@click.confirmation_option(prompt="Remove ALL Swift data, including your own changes?")
 def undo():
-    undo_notifications()
-    undo_likes()
-    undo_comments()
-    undo_projects()
-    undo_subtasks()
-    undo_tasks()
-    undo_memberships()
-    undo_workspaces()
-    undo_users()
+    """Explicitly clear data in dependency order."""
+    with db.session.begin():
+        if environment == "production":
+            names = ", ".join(f'"{SCHEMA}"."{t.name}"' for t in db.metadata.sorted_tables)
+            db.session.execute(text(f"TRUNCATE TABLE {names} RESTART IDENTITY"))
+        else:
+            for table in reversed(db.metadata.sorted_tables):
+                db.session.execute(table.delete())

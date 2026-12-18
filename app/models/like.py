@@ -11,7 +11,9 @@ class Like(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     award = db.Column(db.String, nullable=True)
     comment_id = db.Column(
-        db.Integer, db.ForeignKey(add_prefix_for_prod("comments_table.id")), nullable=False
+        db.Integer,
+        db.ForeignKey(add_prefix_for_prod("comments_table.id")),
+        nullable=False,
     )
     creator_id = db.Column(
         db.Integer, db.ForeignKey(add_prefix_for_prod("users_table.id")), nullable=False
@@ -25,4 +27,5 @@ class Like(db.Model):
             "comment_id": self.comment_id,
             "award": self.award,
             "creator": self.creator_id,
+            "username": self.like_creator.username,
         }

@@ -1,7 +1,7 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# Swift frontend
 
-Your React App will live here.  You will need to run `npm install` to install all your dependencies before starting up the application. While in development, run this application from this location using `npm start`.
+Run `start.cmd` from the [repository root](../README.md) for the complete app at [127.0.0.1:5000](http://127.0.0.1:5000/).
 
-No environment variables are needed to run this application in development, but be sure to set the REACT_APP_BASE_URL environment variable when you deploy!
+For live UI updates, leave Flask running and run `npm run dev` in this directory from a second terminal. Open [127.0.0.1:5173](http://127.0.0.1:5173/). Vite forwards `/api` requests to Flask on port 5000.
 
-This app will be automatically built when you push to your main branch on Github.
+Run `npm ci --include=dev` after pulling a changed lockfile. Use `npm run build` to regenerate the `build` folder served by Flask. Keep JSX in `.jsx` files.

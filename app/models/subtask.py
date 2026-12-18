@@ -16,10 +16,10 @@ class Subtask(db.Model):
         default="https://media.discordapp.net/attachments/1076703507916275808/1077097434716573727/icons8-seed-64.png",
         nullable=False,
     )
-    status = db.Column(db.String, nullable=True)
+    status = db.Column(db.String, nullable=True, default="On Track")
     public = db.Column(db.Boolean, nullable=False, default=True)
-    due = db.Column(db.DateTime, nullable=False)
-    priority = db.Column(db.String, nullable=True)
+    due = db.Column(db.DateTime, nullable=True)
+    priority = db.Column(db.String, nullable=True, default="Low")
     complete = db.Column(db.Boolean, nullable=False, default=False)
     position = db.Column(db.Integer, nullable=False)
     task_id = db.Column(
@@ -51,6 +51,9 @@ class Subtask(db.Model):
     task = db.relationship("Task", back_populates="subtasks")
 
     def to_dict(self):
+        assignee = None
+        if self.assignee:
+            assignee = self.assignee.to_dict2()
         return {
             "id": self.id,
             "title": self.title,
@@ -63,8 +66,20 @@ class Subtask(db.Model):
             "position": self.position,
             "priority": self.priority,
             "task_id": self.task_id,
-            "creator": self.creator.to_dict(),
-            "assignee": self.assignee.to_dict(),
+            "creator": self.creator.to_dict2(),
+            "assignee": assignee,
             "created_at": self.created_at,
             "updated_at": self.updated_at,
+        }
+
+    def to_dict_priority(self):
+        return {
+            "id": self.id,
+            "title": self.title,
+            "status": self.status,
+            "due": self.due,
+            "complete": self.complete,
+            "task_id": self.task_id,
+            "project": self.task.project_task.to_dict_priority(),
+            "created_at": self.created_at,
         }

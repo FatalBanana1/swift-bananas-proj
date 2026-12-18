@@ -1,0 +1,76 @@
+.assignee-selector {
+	position: relative;
+	width: 100%;
+	border: 1px solid #ccc;
+}
+
+.selected-assignee {
+	display: flex;
+	align-items: center;
+	padding: 5px;
+	cursor: pointer;
+}
+
+.selected-assignee .avatar {
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	margin-right: 10px;
+}
+
+.selected-assignee .name {
+	flex: 1;
+}
+
+.dropdown-toggle {
+	margin-left: auto;
+}
+
+.assignee-dropdown {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	width: inherit;
+	max-height: 200px;
+	overflow-y: auto;
+	background-color: black;
+	border: 1px solid #ccc;
+}
+
+.assignee-dropdown-item {
+	padding: 5px;
+	cursor: pointer;
+	width: calc(100% - 10px);
+}
+
+.assignee-dropdown-item:hover {
+	color: #ff7070;
+}
+
+.dropassignee {
+	display: flex;
+	align-items: center;
+}
+
+.dropassignee .avatar {
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	margin-right: 10px;
+}
+
+.dropassignee .dropname {
+	flex: 1;
+}
+
+.dropname,
+dropassignee {
+	font-size: 0.7rem;
+	width: 100%;
+}
+
+.assignees {
+	position: absolute;
+	width: inherit;
+	background-color: black;
+}

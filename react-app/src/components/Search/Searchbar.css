@@ -87,6 +87,7 @@
 	width: 238px;
 	border-left: 1px inset #0b0d12a5;
 	border-right: 1px inset #0b0d12a5;
+	overflow-y: auto;
 }
 
 .search:last-of-type {
@@ -96,4 +97,11 @@
 .search:hover {
 	color: #abbb68;
 	cursor: pointer;
+}
+
+.mini-icon {
+	height: 10px;
+	width: 10px;
+	object-fit: contain;
+	margin-left: 8px;
 }

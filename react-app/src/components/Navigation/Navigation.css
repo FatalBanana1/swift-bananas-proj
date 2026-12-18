@@ -29,3 +29,8 @@ icon attribution link
 	height: 35px;
 }
 
+@media screen and (max-width: 480px) {
+	.searchit {
+		display: none;
+	}
+}

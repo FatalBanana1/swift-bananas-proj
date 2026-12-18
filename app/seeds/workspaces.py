@@ -1,4 +1,4 @@
-from app.models import db, Workspace, environment, SCHEMA
+from app.models import db, Workspace
 from faker import Faker
 import random
 from random import choice
@@ -39,25 +39,18 @@ def seed_workspaces():
             creator_id=81,
         )
         db.session.add(temp)
-    db.session.commit
 
     w1 = Workspace(
+        name="Swift Official",
+        about="The official Swift team's workspace. Leave us Feedback and Suggestions in the Discussion section.",
+        pinned=True,
+        creator_id=81,
+    )
+    w2 = Workspace(
         name="The Avengers",
         about="Making the world a better place. The heroes you needed but never wanted.",
         pinned=choice([True, False]),
         creator_id=82,
     )
 
-    db.session.add_all([w1])
-    db.session.commit()
-
-
-def undo_workspaces():
-    if environment == "production":
-        db.session.execute(
-            f"TRUNCATE table {SCHEMA}.workspaces_table RESTART IDENTITY CASCADE;"
-        )
-    else:
-        db.session.execute("DELETE FROM workspaces_table")
-
-    db.session.commit()
+    db.session.add_all([w1, w2])

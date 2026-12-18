@@ -1,5 +1,4 @@
 import boto3
-import botocore
 import os
 import uuid
 
@@ -7,7 +6,6 @@ BUCKET_NAME = os.environ.get("S3_BUCKET")
 S3_LOCATION = f"https://{BUCKET_NAME}.s3.amazonaws.com/"
 ALLOWED_EXTENSIONS = {"pdf", "png", "jpg", "jpeg", "gif", "svg"}
 
-s3 = boto3.client("s3")
 
 
 def allowed_file(filename):
@@ -21,15 +19,18 @@ def get_unique_filename(filename):
 
 
 def upload_file_to_s3(file, acl="public-read"):
+    if not BUCKET_NAME:
+        return {"errors": "Image uploads require S3_BUCKET."}
     try:
+        s3 = boto3.client("s3")
         s3.upload_fileobj(
             file,
             BUCKET_NAME,
             file.filename,
             ExtraArgs={"ACL": acl, "ContentType": file.content_type},
         )
-    except Exception as e:
+    except Exception:
         # in case the our s3 upload fails
-        return {"errors": str(e)}
+        return {"errors": "Image upload failed."}
 
     return {"url": f"{S3_LOCATION}{file.filename}"}

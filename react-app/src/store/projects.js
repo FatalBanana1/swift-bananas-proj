@@ -63,15 +63,12 @@ export const thunkReadUserProjects = (id) => async (dispatch) => {
 };
 
 // CREATE
-export const thunkCreateproject = (payload) => async (dispatch) => {
-	const response = await fetch(
-		`/api/workspaces/${payload.workspaceId}/${payload.projectId}`,
-		{
-			method: "POST",
-			headers: { "Content-Type": "application/json" },
-			body: JSON.stringify(payload),
-		}
-	);
+export const thunkCreateProject = (payload) => async (dispatch) => {
+	const response = await fetch(`/api/projects/`, {
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify(payload),
+	});
 
 	if (response.ok) {
 		const data = await response.json();
@@ -88,15 +85,12 @@ export const thunkCreateproject = (payload) => async (dispatch) => {
 };
 
 // EDIT
-export const thunkUpdateproject = (payload) => async (dispatch) => {
-	const response = await fetch(
-		`/api/workspaces/${payload.workspaceId}/${payload.projectId}`,
-		{
-			method: "PUT",
-			headers: { "Content-Type": "application/json" },
-			body: JSON.stringify(payload),
-		}
-	);
+export const thunkUpdateProject = (payload) => async (dispatch) => {
+	const response = await fetch(`/api/projects/${payload.id}`, {
+		method: "PUT",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify(payload),
+	});
 
 	if (response.ok) {
 		const data = await response.json();
@@ -113,17 +107,145 @@ export const thunkUpdateproject = (payload) => async (dispatch) => {
 };
 
 // DELETE
-export const thunkDeleteproject = (payload) => async (dispatch) => {
-	const response = await fetch(
-		`/api/workspaces/${payload.workspaceId}/${payload.projectId}/${payload.projectId}`,
-		{
-			method: "DELETE",
-			headers: { "Content-Type": "application/json" },
-		}
-	);
+export const thunkDeleteProject = (payload) => async (dispatch) => {
+	const response = await fetch(`/api/projects/${payload.project_id}`, {
+		method: "DELETE",
+		headers: { "Content-Type": "application/json" },
+	});
 	if (response.ok) {
 		const data = await response.json();
 		dispatch(actionDeleteProject(data));
+		return data;
+	} else if (response.status < 500) {
+		const data = await response.json();
+		if (data.errors) {
+			return data.errors;
+		}
+	} else {
+		return ["An error occurred. Please try again."];
+	}
+};
+
+//-------------------------------------------------------
+
+// CREATE TASK
+export const thunkCreateTask = (payload) => async (dispatch) => {
+	const response = await fetch(`/api/tasks/`, {
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify(payload),
+	});
+
+	if (response.ok) {
+		const data = await response.json();
+		dispatch(actionUpdateProject(data));
+		return data;
+	} else if (response.status < 500) {
+		const data = await response.json();
+		if (data.errors) {
+			return data.errors;
+		}
+	} else {
+		return ["An error occurred. Please try again."];
+	}
+};
+
+// EDIT TASK
+export const thunkUpdateTask = (payload) => async (dispatch) => {
+	const response = await fetch(`/api/tasks/${payload.id}`, {
+		method: "PUT",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify(payload),
+	});
+
+	if (response.ok) {
+		const data = await response.json();
+		dispatch(actionUpdateProject(data));
+		return data;
+	} else if (response.status < 500) {
+		const data = await response.json();
+		if (data.errors) {
+			return data.errors;
+		}
+	} else {
+		return ["An error occurred. Please try again."];
+	}
+};
+
+// DELETE TASK
+export const thunkDeleteTask = (payload) => async (dispatch) => {
+	const response = await fetch(`/api/tasks/${payload.id}`, {
+		method: "DELETE",
+		headers: { "Content-Type": "application/json" },
+	});
+	if (response.ok) {
+		const data = await response.json();
+		dispatch(actionUpdateProject(data));
+		return data;
+	} else if (response.status < 500) {
+		const data = await response.json();
+		if (data.errors) {
+			return data.errors;
+		}
+	} else {
+		return ["An error occurred. Please try again."];
+	}
+};
+
+// CREATE SUBTask
+export const thunkCreateSubtask = (payload) => async (dispatch) => {
+	const response = await fetch(`/api/subtasks/`, {
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify(payload),
+	});
+
+	if (response.ok) {
+		const data = await response.json();
+		dispatch(actionUpdateProject(data));
+		return data;
+	} else if (response.status < 500) {
+		const data = await response.json();
+		if (data.errors) {
+			return data.errors;
+		}
+	} else {
+		return ["An error occurred. Please try again."];
+	}
+};
+
+// EDIT SUBTask
+export const thunkUpdateSUBtask = (payload) => async (dispatch) => {
+	const response = await fetch(`/api/subtasks/${payload.id}`, {
+		method: "PUT",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify(payload),
+	});
+
+	if (response.ok) {
+		const data = await response.json();
+		dispatch(actionUpdateProject(data));
+		return data;
+	} else if (response.status < 500) {
+		const data = await response.json();
+		if (data.errors) {
+			return data.errors;
+		}
+	} else {
+		return ["An error occurred. Please try again."];
+	}
+};
+
+// DELETE SUBTask
+export const thunkDeleteSUBtask = (payload) => async (dispatch) => {
+	const response = await fetch(`/api/subtasks/${payload.id}`, {
+		method: "DELETE",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify(payload),
+	});
+	if (response.ok) {
+		const data = await response.json();
+		dispatch(actionUpdateProject(data));
 		return data;
 	} else if (response.status < 500) {
 		const data = await response.json();
@@ -150,26 +272,26 @@ const projectsReducer = (state = defaultState(), action) => {
 	switch (action.type) {
 		case READ_PROJECTS:
 			// console.log("Read THUNK++++++++++++++>>>>>>>>>>>>", action);
-			newState = { ...state };
+			newState = {};
 			action.projects.projects.forEach((el) => (newState[el.id] = el));
 			return newState;
 
 		case CREATE_PROJECT:
-			// console.log("CREATE THUNK++++++++++++++>>>>>>>>>>>>", action);
+			// console.log("CREATE THUNK+++++++11+++++++>>>>>>>>>>>>", action);
 			newState = { ...state };
-			newState[action.project.id] = action.project;
+			newState[action.project.project.id] = action.project.project;
 			return newState;
 
 		case DELETE_PROJECT:
-			// console.log(`DELETE reducer====>>>>>`);
+			// console.log(`DELETE reducer====>>>>>`, action);
 			newState = { ...state };
-			delete newState[action.project.id];
+			delete newState[action.project.project.id];
 			return newState;
 
 		case UPDATE_PROJECT:
-			// console.log(`UPDATE reducer====>>>>>`);
+			// console.log(`UPDATE reducer====>>>>>`, action);
 			newState = { ...state };
-			newState[action.project.id] = action.project;
+			newState[action.project.project.id] = action.project.project;
 			return newState;
 
 		case RESET_PROJECTS:

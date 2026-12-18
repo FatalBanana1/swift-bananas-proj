@@ -24,19 +24,29 @@ class Workspace(db.Model):
     )
 
     workspace_creator = db.relationship("User", back_populates="workspace_users")
-    team = db.relationship("Membership", back_populates="workspace_members")
-    projects = db.relationship("Project", back_populates="workspace_project")
-    workspace_comments = db.relationship("Comment", back_populates="comment_workspace")
-    workspace_nots = db.relationship("Notification", back_populates="not_workspace")
+    team = db.relationship(
+        "Membership", back_populates="workspace_members", cascade="all, delete-orphan"
+    )
+    projects = db.relationship(
+        "Project", back_populates="workspace_project", cascade="all, delete-orphan"
+    )
+    workspace_comments = db.relationship(
+        "Comment", back_populates="comment_workspace", cascade="all, delete-orphan"
+    )
+    # workspace_nots = db.relationship(
+    #     "Notification", back_populates="not_workspace", cascade="all, delete-orphan"
+    # )
 
     def to_dict(self):
         fav = False
-        access = "not a member"
+        access = None
+        approval = None
         team = []
         for el in self.team:
             if current_user.id == el.user_id:
                 fav = el.favorite
                 access = el.access
+                approval = el.approval
             team.append(el.to_dict3())
         return {
             "id": self.id,
@@ -49,26 +59,62 @@ class Workspace(db.Model):
             "created_at": self.created_at,
             "updated_at": self.updated_at,
             "comments_count": len(self.workspace_comments),
-            "team": team,
+            "projects": [
+                el.to_dict() for el in self.projects
+                if approval and (el.public or el.creator_id == current_user.id)
+            ],
             "access": access,
+            "approval": approval,
             "fav": fav,
-            "projects": [el.to_dict() for el in self.projects],
+            "team": team if approval else [],
         }
 
-    def to_dict_search(self):
+    def to_dict_curr(self):
         fav = False
-        access = "not a member"
+        access = None
+        approval = None
+        team = []
         for el in self.team:
             if current_user.id == el.user_id:
                 fav = el.favorite
                 access = el.access
-
+                approval = el.approval
+            if len(team) < 5:
+                team.append(el.to_dict_curr())
         return {
             "id": self.id,
             "category": self.category,
             "name": self.name,
+            "about": self.about,
             "public": self.public,
+            "creator": self.workspace_creator.to_dict_creator(),
+            "created_at": self.created_at,
+            "updated_at": self.updated_at,
+            "team": team if approval else [],
+            "team_count": len(self.team),
             "access": access,
+            "approval": approval,
+            "fav": fav,
+        }
+
+    def to_dict_search(self):
+        fav = False
+        access = None
+        approval = None
+        for el in self.team:
+            if current_user.id == el.user_id:
+                fav = el.favorite
+                access = el.access
+                approval = el.approval
+        return {
+            "id": self.id,
+            "category": self.category,
+            "name": self.name,
+            "about": self.about,
+            "public": self.public,
+            "created_at": self.created_at,
+            "access": access,
+            "approval": approval,
             "fav": fav,
         }
 
@@ -76,6 +122,11 @@ class Workspace(db.Model):
         return {
             "id": self.id,
             "name": self.name,
+        }
+
+    def to_dict_delete(self):
+        return {
+            "id": self.id,
         }
 
 

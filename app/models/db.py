@@ -1,8 +1,9 @@
 from flask_sqlalchemy import SQLAlchemy
 
 import os
+from ..config import schema as SCHEMA
+
 environment = os.getenv("FLASK_ENV")
-SCHEMA = os.environ.get("SCHEMA")
 
 
 db = SQLAlchemy()
