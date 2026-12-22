@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useOutletContext } from "react-router-dom";
 import { Field, Icon, ErrorText } from "../../../UI";
 import AssigneePicker from "./AssigneePicker";
+import SuggestSubtasks from "../suggest-subtasks";
 import { canEdit, itemKey } from "../actions";
 
 function localTime(date) {
@@ -92,6 +93,7 @@ function Editor({
   save,
   erase,
   add,
+  addSubtask,
   toggle,
   busy,
   run,
@@ -287,6 +289,9 @@ function Editor({
                 </button>
               </div>
             ))}
+            {edit && !task.complete && (
+              <SuggestSubtasks task={task} disabled={busy} addSubtask={addSubtask} />
+            )}
           </section>
         )}
       </div>

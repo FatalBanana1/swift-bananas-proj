@@ -83,9 +83,17 @@ def modify_item(model, item_id):
     item.public = public
     if "due" in data:
         item.due = parse_due(data["due"])
+    was_complete = item.complete
     for key in ("complete", "position", "avatar"):
         if key in data:
             setattr(item, key, data[key])
+    if model is Task and item.complete and data.get("complete_subtasks") is True:
+        # Only the subtasks this user can see, matching the count they confirmed.
+        for child in item.visible_subtasks():
+            child.complete = True
+    elif model is Subtask and was_complete and not item.complete:
+        # A task can't stay done once one of its subtasks is reopened.
+        item.task.complete = False
     db.session.commit()
     return {"project": project.to_dict_project()}, 201
 

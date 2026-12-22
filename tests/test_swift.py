@@ -1,4 +1,5 @@
 """Run with python -m unittest discover -s tests after building react-app."""
+import json
 import os
 import tempfile
 import unittest
@@ -248,10 +249,93 @@ class SwiftTest(unittest.TestCase):
         self.assertEqual(check(4, 5, 80)["tasks"][0]["completion"], 75)
         mark("subtasks", children[3], True)
         check(5, 5, 100)
+        # Reopening a subtask reopens its finished parent.
         mark("subtasks", children[0], False)
+        reopened = check(3, 5, 60)["tasks"][0]
+        self.assertFalse(reopened["complete"])
+        # Confirming the parent finishes every subtask with it.
+        mark("tasks", {**reopened, "complete_subtasks": True}, True)
+        finished = check(5, 5, 100)["tasks"][0]
+        self.assertTrue(finished["complete"])
+        self.assertTrue(all(child["complete"] for child in finished["subtasks"]))
+        # Reopening the parent leaves its subtasks done.
+        mark("tasks", finished, False)
         check(4, 5, 80)
-        self.client.delete(f"/api/subtasks/{children[0]['id']}")
-        check(4, 4, 100)
+
+    def test_subtask_suggestions(self):
+        import anthropic
+        import httpx2
+        from app.api import suggest
+
+        self.login()
+        workspace = self.client.post("/api/workspaces/", json={
+            "name": "Ideas", "title": "Launch", "category": "General",
+            "public_workspace": True, "public_project": True,
+        }).json["workspace"]
+        self.addCleanup(self.client.delete, f"/api/workspaces/{workspace['id']}")
+        pid = workspace["projects"][0]["id"]
+        task = self.client.post("/api/tasks/", json={
+            "project_id": pid, "title": "Launch site", "public": True,
+        }).json["project"]["tasks"][0]
+        self.client.post("/api/subtasks/", json={
+            "task_id": task["id"], "title": "Buy domain", "public": True,
+        })
+        url = f"/api/tasks/{task['id']}/suggestions"
+
+        def reply(status=200, titles=(), stop="end_turn", text=None):
+            """Answer the real SDK with a canned HTTP response."""
+            sent = []
+
+            def handle(request):
+                sent.append(json.loads(request.content))
+                if status != 200:
+                    return httpx2.Response(status, json={
+                        "type": "error", "error": {"type": "api_error", "message": "no"}})
+                body = json.dumps({"titles": list(titles)}) if text is None else text
+                return httpx2.Response(200, json={
+                    "id": "msg_test", "type": "message", "role": "assistant",
+                    "model": suggest.MODEL, "stop_reason": stop, "stop_sequence": None,
+                    "content": [{"type": "text", "text": body}],
+                    "usage": {"input_tokens": 1, "output_tokens": 1}})
+
+            client = anthropic.Anthropic(
+                api_key="test", max_retries=0,
+                http_client=anthropic.DefaultHttpxClient(transport=httpx2.MockTransport(handle)))
+            with patch.object(suggest.anthropic, "Anthropic", return_value=client):
+                return self.client.post(url, json={}), sent
+
+        # Blank, long, repeated and existing titles are dropped, and the rest capped at five.
+        result, sent = reply(titles=[
+            " Pick  a host ", "pick a host", "BUY DOMAIN", "", "x" * 41, "A", "B", "C", "D", "E"])
+        self.assertEqual(result.status_code, 200, result.json)
+        self.assertEqual(result.json["suggestions"], ["Pick a host", "A", "B", "C", "D"])
+        self.assertEqual(json.loads(sent[0]["messages"][0]["content"])["existing_subtasks"], ["Buy domain"])
+        saved = self.client.get(f"/api/projects/{pid}").json["projects"][0]["tasks"][0]
+        self.assertEqual(len(saved["subtasks"]), 1)
+
+        for case, expected in (
+            ({"text": '{"titles": ["cut'}, 502), ({"text": '{"titles": 5}'}, 502),
+            ({"titles": ["A"], "stop": "refusal"}, 502), ({"titles": ["Buy domain"]}, 502),
+            ({"status": 401}, 503), ({"status": 429}, 503), ({"status": 500}, 502),
+        ):
+            with self.subTest(case=case):
+                result, _ = reply(**case)
+                self.assertEqual(result.status_code, expected)
+                self.assertTrue(result.json["errors"][0])
+
+        no_key = TypeError("Could not resolve authentication method.")
+        with patch.object(suggest.anthropic, "Anthropic", side_effect=no_key):
+            missing = self.client.post(url, json={})
+        self.assertEqual(missing.status_code, 503)
+        self.assertIn("API key", missing.json["errors"][0])
+
+        self.client.get("/api/auth/logout")
+        self.assertEqual(self.client.post(url, json={}).status_code, 401)
+        self.client.post("/api/auth/login", json={
+            "email": "theoneandonly@gmail.com", "password": "password4"})
+        self.assertEqual(self.client.post(url, json={}).status_code, 403)
+        self.client.get("/api/auth/logout")
+        self.login()
 
     def test_task_and_subtask_priorities(self):
         self.login()

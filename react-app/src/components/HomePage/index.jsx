@@ -4,6 +4,7 @@ import { useResource, useAction, api, dateLabel, taskUrl, workspaceUrl } from ".
 import { Icon, Mark, Waiting, ErrorText } from "../../UI";
 import { QuickNote } from "../MyNotes";
 import { saveTask, canEdit } from "../Tasks/actions";
+import CompleteTaskDialog, { needsConfirm } from "../Tasks/complete-task-dialog";
 
 function Greeting() {
   const { user } = useOutletContext();
@@ -44,6 +45,7 @@ function Tasks() {
   const assigned = useResource("tasks/priority");
   const recent = useResource("tasks/mytasks");
   const resource = created ? recent : assigned;
+  const [confirming, confirm] = useState(null);
   const { run, busy, error } = useAction();
   const items = [...(resource.data?.tasks || [])];
   if (sort === "date") {
@@ -61,7 +63,11 @@ function Tasks() {
     const task = item.task_id ? parent?.subtasks.find((s) => s.id === item.id) : parent;
     if (!task) throw new Error("This task is no longer available.");
     if (!canEdit(project, user, task)) throw new Error("You need edit access to change this task.");
-    await saveTask(project, { ...task, complete: !task.complete });
+    if (needsConfirm(task)) confirm({ project, task });
+    else await setComplete(project, task);
+  }
+  async function setComplete(project, task, extra) {
+    await saveTask(project, { ...task, complete: !task.complete, ...extra });
     assigned.reload();
     recent.reload();
   }
@@ -140,6 +146,15 @@ function Tasks() {
             </div>
           ))}
         </div>
+      )}
+      {confirming && (
+        <CompleteTaskDialog
+          task={confirming.task}
+          submit={() =>
+            setComplete(confirming.project, confirming.task, { complete_subtasks: true })
+          }
+          close={() => confirm(null)}
+        />
       )}
     </section>
   );

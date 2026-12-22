@@ -4,6 +4,7 @@ from .workspace_routes import workspace_routes
 from .project_routes import project_routes
 from .task_routes import task_routes
 from .subtask_routes import subtask_routes
+from .suggest import suggest_routes
 from .comment_routes import comment_routes
 from .membership_routes import membership_routes
 from .likes_routes import likes_routes

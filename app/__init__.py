@@ -13,6 +13,7 @@ from .api import (
     project_routes,
     task_routes,
     subtask_routes,
+    suggest_routes,
     notification_routes,
     comment_routes,
     likes_routes,
@@ -60,6 +61,7 @@ app.register_blueprint(project_routes, url_prefix="/api/projects")
 app.register_blueprint(membership_routes, url_prefix="/api/memberships")
 app.register_blueprint(task_routes, url_prefix="/api/tasks")
 app.register_blueprint(subtask_routes, url_prefix="/api/subtasks")
+app.register_blueprint(suggest_routes, url_prefix="/api/tasks")
 app.register_blueprint(comment_routes, url_prefix="/api/comments")
 app.register_blueprint(notification_routes, url_prefix="/api/nots")
 app.register_blueprint(likes_routes, url_prefix="/api/likes")

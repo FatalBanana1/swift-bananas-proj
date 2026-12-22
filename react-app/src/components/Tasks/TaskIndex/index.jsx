@@ -3,6 +3,7 @@ import { Link, useNavigate, useOutletContext, useParams } from "react-router-dom
 import { api, dateLabel, useAction } from "../../../api";
 import { Icon, Avatar, ErrorText } from "../../../UI";
 import { canEdit, saveTask, visibleTasks, itemKey } from "../actions";
+import CompleteTaskDialog, { needsConfirm } from "../complete-task-dialog";
 import TaskPanel from "./TaskPanel";
 import "./tasks.css";
 
@@ -39,6 +40,7 @@ export default function Tasks({ project, reload, apply }) {
   const [collapsed, collapse] = useState({});
   const [filter, choose] = useState("All tasks");
   const [drafts, store] = useState({});
+  const [confirming, confirm] = useState(null);
   const { busy, error, run } = useAction();
   const url = "/workspaces/" + project.workspace.id + "/" + project.id;
   const tasks = visibleTasks(project, user);
@@ -79,9 +81,16 @@ export default function Tasks({ project, reload, apply }) {
     if (parent) collapse((old) => ({ ...old, [parent.id]: false }));
     create({ parent });
   }
-  async function toggle(t) {
-    const data = await saveTask(project, { ...t, complete: !t.complete });
+  async function setComplete(t, extra) {
+    const complete = !t.complete;
+    const data = await saveTask(project, { ...t, complete, ...extra });
     apply(data.project);
+    // Fold a finished task's subtasks away, and show them again when it is reopened.
+    if (!t.task_id) collapse((old) => ({ ...old, [t.id]: complete }));
+  }
+  async function toggle(t) {
+    if (needsConfirm(t)) confirm(t);
+    else await setComplete(t);
   }
   async function save(fields) {
     if (creating) {
@@ -100,6 +109,15 @@ export default function Tasks({ project, reload, apply }) {
       apply(data.project);
     }
     updateDraft(null);
+  }
+  async function addSubtask(task, title) {
+    const data = await api("subtasks/", "POST", {
+      title,
+      public: task.public,
+      project_id: project.id,
+      task_id: task.id,
+    });
+    apply(data.project);
   }
   async function erase() {
     await api((selected.task_id ? "subtasks/" : "tasks/") + selected.id, "DELETE", {
@@ -243,10 +261,18 @@ export default function Tasks({ project, reload, apply }) {
           save={save}
           erase={erase}
           add={add}
+          addSubtask={addSubtask}
           toggle={toggle}
           busy={busy}
           run={run}
           error={error}
+        />
+      )}
+      {confirming && (
+        <CompleteTaskDialog
+          task={confirming}
+          submit={() => setComplete(confirming, { complete_subtasks: true })}
+          close={() => confirm(null)}
         />
       )}
     </>

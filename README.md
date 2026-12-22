@@ -55,6 +55,16 @@ Keep the terminal open while using Swift. After changing Python files, press **C
 
 Run `.\install.cmd` after a dependency change. See the [frontend guide](react-app/README.md) for live UI updates.
 
+## AI subtask suggestions
+
+Open a task and choose **Suggest subtasks with AI**. Flask sends the project title and the task's title, description and visible subtask titles to the Claude API, checks the reply, and shows up to five ideas. Nothing is saved until you add one.
+
+This needs an Anthropic API key, and requests are billed to that account. Add it to a `.env` file in the repository root, which Git ignores, then restart Swift. Everything else works without it.
+
+```
+ANTHROPIC_API_KEY=your-key
+```
+
 ## Manual setup on macOS or Linux
 
 ```sh

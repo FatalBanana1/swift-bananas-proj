@@ -336,6 +336,15 @@ input[type="checkbox"] {
   min-width: 0;
   text-align: left;
 }
+.suggestions {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.suggestions .between {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
 .drawer-footer {
   bottom: 0;
   border-top: 1px solid #353647;
