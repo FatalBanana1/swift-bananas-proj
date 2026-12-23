@@ -1,2 +1,3 @@
 # GitHub language stats: leave out the React components
 *.jsx linguist-detectable=false
+*.js linguist-vendored=false
